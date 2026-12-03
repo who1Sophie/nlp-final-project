@@ -1,0 +1,101 @@
+id,ticker,company,date,headline,PRODUCT_LAUNCH,QUARTERLY_RESULTS,LEGAL,EXECUTIVE_CHANGE,MERGER_ACQUISITION,ANALYST_RATING,SHAREHOLDER_RETURN,OPERATIONS,NONE,unsure,notes
+329,BAC,Bank of America,2016-04-17,"Citigroup Maintains Buy on Bank of America, Raises PT to $16.00",0,0,0,0,0,1,0,0,0,0,
+238,MRK,Merck,2017-07-27,Merck Shares Up 3.3% After Announcing Oncology Collaboration With AstraZeneca,0,0,0,0,0,0,0,0,1,1,collaboration with no stake or JV stated (partnership -> NONE)
+301,COP,ConocoPhillips,2011-12-29,"Fast Money Picks For December 30th (COP, CVI, AAPL, KO)",0,0,0,0,0,0,0,0,1,0,"roundup, opinion"
+206,TGT,Target,2019-08-21,Target Corp Says Saw Encouraging Early Results In Back-To-School And Back-To-College Categories,0,1,0,0,0,0,0,0,0,0,company statement on current period
+205,COP,ConocoPhillips,2018-06-04,"Hearing ConocoPhillips Is Preparing To Offload Stake In Cenovus Energy As Early As June, Co. Held Discussions With Investment Banks To Appoint Advisers For Sale; Hearing Stake Is Worth ~C$2.7B",0,0,0,0,1,0,0,0,0,0,rumor
+191,TGT,Target,2019-08-22,"UPDATE: Morgan Stanley Maintains Equal-Weight On Target, Raises Target To $107 As Firm Notes Co's 'Banner Q2 and raised 2019 guide are evidence TGT's formula (anchored by curated merchandise and customer friendly fulfillment) is working'",0,0,0,0,0,1,0,0,0,0,Q2/guide mentioned only as background (rule 5)
+113,COP,ConocoPhillips,2015-10-05,"Option Alert: $COP Jan $60 Call; 10,000 Contracts Above Ask @$0.75; Now $51.58",0,0,0,0,0,0,0,0,1,0,options (rule 9)
+322,COP,ConocoPhillips,2016-01-31,Big Oil Earnings Faceoff: Conoco Vs Exxon,0,0,0,0,0,0,0,0,1,0,commentary/preview
+42,NVDA,Nvidia,2018-04-13,"'Citron accepting a challenge. @jimcramer has famously named his dog Nvidia. If $NVDA is trading over $230 in 12 months, Citron will donate $230k to the Humane Society...'",0,0,0,0,0,0,0,0,1,0,
+1,BAC,Bank of America,2017-06-28,"Bank Of America Raises Qtr. Dividend From $0.075/Share To $0.12/Share, Announces $12B Share Buyback",0,0,0,0,0,0,1,0,0,0,dividend + buyback
+83,BAC,Bank of America,2017-02-17,"Bank Of America, Cisco, Priceline: Fast Money Picks For February 17",0,0,0,0,0,0,0,0,1,0,roundup
+147,NVDA,Nvidia,2018-03-13,"Alibaba, Intel, Nvidia, US Steel: 'Fast Money' Picks For March 13",0,0,0,0,0,0,0,0,1,0,roundup
+306,TGT,Target,2019-05-23,"JP Morgan Upgrades Target Corporation Common Stock to Overweight, Raises Price Target to $100",0,0,0,0,0,1,0,0,0,0,
+162,BAC,Bank of America,2017-10-09,"Pre-Market Imbalance Update: GE Shares 198K To Buy, Macy's 75K To Buy, Pfizer 71K To Sell, Merck 56K To Buy, Citi 50K To Buy, P&G 40K To Buy, ExxonMobil 38K To Sell, Barrick Gold 30K To Buy, BofA 28K To Buy, Chevron 25K To Sell, JP Morgan 10K To Buy",0,0,0,0,0,0,0,0,1,0,imbalance roundup
+357,TGT,Target,2020-04-23,"Benzinga Pro's Top 5 Stocks To Watch For Thurs., Apr. 23, 2020: TGT, MAR, ZM, GOOD, BECN",0,0,0,0,0,0,0,0,1,0,roundup
+12,MRK,Merck,2010-07-27,Sanofi-aventis and Merck Appoint CEO for Joint Venture,0,0,0,1,0,0,0,0,0,0,
+314,MRK,Merck,2015-01-13,Merck and Eli Lilly Announce Agreement For Collaboration on Cancer Clinical Trial,0,0,0,0,0,0,0,0,1,0,partnership + clinical trial
+316,BAC,Bank of America,2016-10-20,"eBay, Schlumberger, Bank of America, Amphenol: Fast Money Picks For October 20",0,0,0,0,0,0,0,0,1,0,roundup
+55,MRK,Merck,2019-02-26,"UPDATE: Merck, AstraZeneca Report Phase III POLO Trial Met Primary Endpoint",0,0,0,0,0,0,0,0,1,0,clinical trial result
+150,MRK,Merck,2016-09-15,"UPDATE: Pfizer, Merck's VERTIS SITA2 Also Achieved 4 Secondary Endpoints",0,0,0,0,0,0,0,0,1,0,clinical trial result
+241,MRK,Merck,2019-05-01,"Bank of America Maintains Buy on Merck & Company, Inc. Common Stock (new), Raises Price Target to $91",0,0,0,0,0,1,0,0,0,0,
+341,BAC,Bank of America,2018-04-25,PreMarket Prep Opening NYSE Imbalance Update: Verizon 90k Shares To Sell; Pfizer 164k Shares To Sell; Bank Of America 105k Shares To Sell; Altria 68 To Sell; Walmart 19k To Sell; Square 203k Shares To Buy,0,0,0,0,0,0,0,0,1,0,imbalance roundup
+139,BAC,Bank of America,2015-03-05,Bank Of America Settlement Approval Upheld By NY Court,0,0,1,0,0,0,0,0,0,0,BofA is party to the settlement
+203,COP,ConocoPhillips,2016-04-08,ConocoPhillips Awards Archer Contract for Mechanical Wireline Services on Norwegian Continental Shelf Until 2021,0,0,0,0,0,0,0,1,0,1,"awarding a service contract = supplier, sourcing move?"
+295,BAC,Bank of America,2019-01-09,"Jim Cramer Advises His Viewers On Bank Of America, Tilray, Under Armour And More",0,0,0,0,0,0,0,0,1,0,TV commentary
+74,NVDA,Nvidia,2016-11-11,Mid-Day Market Update: Crude Oil Down Over 3%; NVIDIA Shares Jump On Earnings Beat,0,1,0,0,0,0,0,0,0,0,"market-update roundup, but names NVDA's earnings beat (rule 8)"
+193,MRK,Merck,2015-05-29,Initial Study Evaluating DNA Mismatch Repair as Genetic Guide for Immunotherapy Treatment with Merck's KEYTRUDA (pembrolizumab) Showcased at 2015 ASCO Annual Meeting and Published in the New England Journal of Medicine,0,0,0,0,0,0,0,0,1,0,clinical study
+384,TGT,Target,2019-05-23,"UBS Maintains Neutral on Target Corporation Common Stock, Raises Price Target to $82",0,0,0,0,0,1,0,0,0,0,
+34,NVDA,Nvidia,2018-03-12,"Stocks That Made New 52-Wk Highs This Morning Include: Edward Lifesciences, Raymond James, NVIDIA, Goldman Sachs, Fastenal, Intercontinental Exchange, Xilinx, CBRE, Bank of America, Oracle, KeyCorp, Intuit, and IHS Markit",0,0,0,0,0,0,0,0,1,0,list
+304,TGT,Target,2018-06-13,Target Corporation Raises Quarterly Dividend From $0.62/Share To $0.64/Share,0,0,0,0,0,0,1,0,0,0,
+51,NVDA,Nvidia,2018-05-15,13F From David Tepper's Appaloosa Shows New 150K Share Stake In NVIDIA,0,0,0,0,0,0,0,0,1,0,13F (rule 7)
+217,MRK,Merck,2016-12-28,Technical Alert: Merck Lower,0,0,0,0,0,0,0,0,1,0,price move
+332,BAC,Bank of America,2016-04-13,"Earnings: BAC, WFC Next Up in the Beleaguered Banks Line",0,0,0,0,0,0,0,0,1,0,earnings preview (rule 4)
+143,COP,ConocoPhillips,2015-04-09,Why BofA Still Loves ConocoPhillips,0,0,0,0,0,0,0,0,1,0,
+369,NVDA,Nvidia,2017-10-30,"Najarian Brothers See Unusual Options Activity In Melco, Pfizer, Nvidia and Abbvie",0,0,0,0,0,0,0,0,1,0,options (rule 9)
+13,NVDA,Nvidia,2017-10-26,"NVIDIA To Report Q3 Earnings On Thurs., Nov. 9 After Market Close",0,0,0,0,0,0,0,0,1,0,earnings scheduled (rule 4)
+287,BAC,Bank of America,2019-10-10,"JP Morgan Maintains Overweight on Bank of America, Lowers Price Target to $30",0,0,0,0,0,1,0,0,0,0,
+278,BAC,Bank of America,2018-02-14,13F From David Tepper's Appaloosa Shows Raised Stake In BofA From ~6.3M Shares To 17.15M Shares,0,0,0,0,0,0,0,0,1,0,13F
+167,MRK,Merck,2013-09-04,Merck's Durham Site Receives US FDA License for Varicella Bulk,0,0,0,0,0,0,0,1,0,1,"FDA license for a manufacturing site (facility, capacity, or PRODUCT_LAUNCH?)"
+78,MRK,Merck,2017-05-23,Merck Gets Priority FDA Review for KYTRUDA sBLA,0,0,0,0,0,0,0,0,1,1,priority review is not approval
+221,MRK,Merck,2018-11-14,Merck Reports KEYTRUDA Significantly Improved Overall Survival Compared To Chemotherapy In Patients With Advanced Esophageal Or Esophagogastric Junction Carcnimoa Whose Tumors Express PD-L1,0,0,0,0,0,0,0,0,1,0,clinical trial result
+163,COP,ConocoPhillips,2014-11-17,"ConocoPhillips VP Hirshberg Buys 9,000 Shares @$69.95/Share -Form 4",0,0,0,0,0,0,0,0,1,0,insider share purchase = investor trade
+16,NVDA,Nvidia,2018-05-03,Barclays Upgrades Nvidia to Overweight from Equal Weight; Raises PT to $280 from $265,0,0,0,0,0,1,0,0,0,0,
+379,COP,ConocoPhillips,2009-09-21,Cantor Fitzgerald Likes Conoco Phillips (COP) And Chevron (CVX),0,0,0,0,0,0,0,0,1,1,Likes isn’t rating
+142,TGT,Target,2018-11-20,Target Corporation Sees FY18 Adj. EPS $5.30-$5.50 vs $5.41 Est.,0,1,0,0,0,0,0,0,0,0,guidance
+97,MRK,Merck,2011-03-22,"Zings Of The Day (SNY, MRK, AAPL, AMZN)",0,0,0,0,0,0,0,0,1,0,roundup
+323,MRK,Merck,2015-11-02,Merck Receives Breakthrough Therapy Designation from U.S.FDA for KEYTRUDA(R) (pembrolizumab) in Advanced Colorectal Cancer,0,0,0,0,0,0,0,0,1,1,breakthrough designation is not approval
+120,COP,ConocoPhillips,2014-09-09,"Bank of America Upgrades ConocoPhillips to Neutral, Raises PO to $90.00",0,0,0,0,0,1,0,0,0,0,
+271,NVDA,Nvidia,2011-05-13,Sterne Agee Maintains Neutral Rating On NVIDIA,0,0,0,0,0,1,0,0,0,0,reiterating
+61,TGT,Target,2020-06-11,"Benzinga Pro's Top 5 Stocks To Watch For Thurs., Jun. 11, 2020: TGT, LTRN, GNUS, LULU, EDU",0,0,0,0,0,0,0,0,1,0,roundup
+118,COP,ConocoPhillips,2014-01-30,UPDATE: ConocoPhillips Posts Rise In Q4 Profit,0,1,0,0,0,0,0,0,0,0,
+10,TGT,Target,2019-05-20,"UPDATE: Morgan Stanley Upgrades Target To Equal-Weight As Firm Notes 'We still have concerns around TGT's medium-term margins, but they seem to be reflected in the stock's below-average valuation and risk/reward now looks more balanced'",0,0,0,0,0,1,0,0,0,0,
+80,COP,ConocoPhillips,2009-10-30,"Tom Gayner Portfolio Focus (MKL, BRK.A, MCD, KO, PG, CPB, ABT, MSFT,MSFT, MAR, SYY, CXMSF, CVA, COP, NYX, CBG, FR)",0,0,0,0,0,0,0,0,1,0,portfolio list
+188,BAC,Bank of America,2015-04-22,"South State Reports Purchase of 13 Branches from BofA, Terms Not Disclosed",0,0,0,0,1,0,0,0,0,0,BofA selling branches (asset sale)
+18,MRK,Merck,2014-09-16,#Premarket Prep Technical Update - Merck Trading Higher,0,0,0,0,0,0,0,0,1,0,price move
+320,BAC,Bank of America,2017-10-19,"Seeing Notable Opening Imbalances, Snap 266K Shares To Sell, Square 138K Shares To Sell, Alibaba 86K Shares to Sell, Bank of America 546K Shares to Sell, Citi 108K Shares to Sell, JP Morgan 83K Shares to Sell, Verizon 215 Shares to Buy",0,0,0,0,0,0,0,0,1,0,imbalance roundup
+15,TGT,Target,2020-03-03,"CFRA Maintains Hold, $115 Target On Target Continues To View Co. As 'high-quality, well managed' But Is 'reluctant to recommend purchase at the moment given TGT's 2019 outperformance (+100%) and exposure to more discretionary product categories'",0,0,0,0,0,1,0,0,0,0,reiterating hold + target
+276,NVDA,Nvidia,2016-06-17,Option Alert: NVDA Fri 6/24 47.0 Puts (Wkly) Sweep: 749 @ ASK $0.95: 2346 traded vs 136 OI: Earnings 8/4 $46.92 Ref,0,0,0,0,0,0,0,0,1,0,options
+173,TGT,Target,2019-03-05,Target Corp Says Will Remodel At Least 300 More Stores And Another 300 In 2020,0,0,0,0,0,0,0,1,0,0,store remodels
+346,NVDA,Nvidia,2017-03-13,"Taiwan Semiconductor Manufacturing Receives Orders for HPC Chips from Nvidia, Qualcomm -DigiTimes",0,0,0,0,0,0,0,1,0,1,"rumor (DigiTimes). Nvidia sourcing chips from TSMC, but TSMC is the subject"
+242,TGT,Target,2019-03-05,"Target Corporation Sees Q1 EPS $1.32-$1.52 vs $1.43 Est., Sees FY19 EPS $5.75-$6.05",0,1,0,0,0,0,0,0,0,0,guidance
+392,TGT,Target,2018-08-22,Target Corp. shares are trading 5.86% higher to $88.15 after reporting strong quarterly earnings and raising full year guidance.,0,1,0,0,0,0,0,0,0,0,price move with event named (rule 8)
+239,MRK,Merck,2013-08-12,Avanir Pharmaceuticals Announces Diabetes Co-Promotion Agreement with Merck,0,0,0,0,0,0,0,0,1,0,co-promotion = partnership
+204,BAC,Bank of America,2017-08-22,"Premarket Prep Host Dennis Dick Tweets: Notable opening imbalances: $SQ +113K, $BABA +110K, $BAC +194K, $S +195K, $M +111K, $NKE +53K, $TWX -41K, $SNAP +95K",0,0,0,0,0,0,0,0,1,0,imbalance roundup
+224,TGT,Target,2018-11-20,Target Corporation Reports Q3 Comparable Sales Growth 5.1% And Comparable Traffic Growth Of 5.3%,0,1,0,0,0,0,0,0,0,0,
+290,BAC,Bank of America,2015-08-14,Appaloosa Management Increases Bank Of America Stake From 650K Shares To 1.91M Shares,0,0,0,0,0,0,0,0,1,0,fund holdings
+215,COP,ConocoPhillips,2011-12-06,"Conoco CEO Jim Mulva Says Company ss Restarting Ops in Libya; Could Take Over a Year to Reach 350,000 B/D in Libya",0,0,0,0,0,0,0,1,0,0,restarting operations. CEO speaking is not EXECUTIVE_CHANGE
+292,NVDA,Nvidia,2017-08-10,Analysts Sentiment On Nvidia Ahead Of Q2 Earnings,0,0,0,0,0,0,0,0,1,0,preview
+256,MRK,Merck,2017-05-17,Merck's Glucophage SR Has Received Label Extension to Include Patients at High Risk of Type-2 Diabetes within UK,0,0,0,0,0,0,0,0,1,1,"Glucophage is Merck KGaA's drug, not Merck & Co (rule 10 look-alike)"
+388,MRK,Merck,2017-07-24,Ahead Of Earnings: Why You Should Be Buying Merck And Selling Bristol-Myers,0,0,0,0,0,0,0,0,1,0,opinion
+321,BAC,Bank of America,2018-07-03,PreMarket Prep Opening NYSE Imbalance Update: GE 348k Shares To Sell; Bank Of America 165k to Sell; Citigroup 45k To Sell,0,0,0,0,0,0,0,0,1,0,imbalance roundup
+202,BAC,Bank of America,2019-01-15,"Bank of America, Goldman Sachs And Morgan Stanley Cap Off Week Of Big Bank Earnings",0,0,0,0,0,0,0,0,1,1,reads as an earnings-week preview. no results given
+251,TGT,Target,2020-03-03,"Benzinga Pro's Top 6 Stocks To Watch For Tues., Mar. 3, 2020: TGT, BYND, UBER, NOVN, QRVO, HTBX",0,0,0,0,0,0,0,0,1,0,roundup
+220,COP,ConocoPhillips,2018-04-16,"ConocoPhillips Reports Concluded '18 Winter Exploration, Appraisal Program In Alaska",0,0,0,0,0,0,0,1,0,0,
+391,BAC,Bank of America,2015-05-01,Filing from BofA Shows Registration for $109.9B Mixed Securities Shelf Offering,0,0,0,0,0,0,0,0,1,0,securities offering = debt/bond rule -> NONE
+250,COP,ConocoPhillips,2019-12-06,MKM Partners Initiates Coverage On ConocoPhillips with Buy Rating,0,0,0,0,0,1,0,0,0,0,initiates coverage
+313,NVDA,Nvidia,2013-07-05,"Can Microsoft's Surface 2 Save NVIDIA's Tegra 4? (MSFT, NVDA)",0,0,0,0,0,0,0,0,1,0,commentary
+161,MRK,Merck,2010-11-15,"Stocks To Watch For November 15 (JWN, LOW, URBN, MRK, GYMB)",0,0,0,0,0,0,0,0,1,0,roundup
+370,NVDA,Nvidia,2015-05-07,NVIDIA Sees Q2 Sales $1.01B +/- 2%,0,1,0,0,0,0,0,0,0,0,guidance
+254,COP,ConocoPhillips,2018-10-01,ConocoPhillips Reports Deal To Sell Interest In Greater Sunrise Fields To Gov't. Of Timor-Leste For $350M,0,0,0,0,1,0,0,0,0,0,asset sale
+273,COP,ConocoPhillips,2014-07-15,3 Reasons To Write Covered Call Options On ConocoPhillips,0,0,0,0,0,0,0,0,1,0,commentary
+331,NVDA,Nvidia,2018-06-18,S&P Dow Jones Indices Announces 'NVIDIA Set to Join S&P 100; FleetCor Technologies to Join S&P 500; Penn Virginia to Join S&P SmallCap 600',0,0,0,0,0,0,0,0,1,0,"index inclusion, no label fits (rule 11)"
+183,TGT,Target,2019-09-23,Target Corp shares are trading slightly higher. Not seeing any news to explain price action.,0,0,0,0,0,0,0,0,1,0,"price move, no event"
+146,COP,ConocoPhillips,2015-04-30,ConocoPhillips Reports Q1 Adj. Loss of $0.18/Share vs Loss of $0.22/Share Est.,0,1,0,0,0,0,0,0,0,0,
+2,COP,ConocoPhillips,2011-07-14,ConocoPhillips Plans To Spin Off Refining Unit; Shares Jump 7% In Pre-Market,0,0,0,0,1,0,0,0,0,0,spin-off
+235,TGT,Target,2019-09-19,Target Corporation Reports $5B Buyback,0,0,0,0,0,0,1,0,0,0,
+111,TGT,Target,2020-05-19,"Benzinga Pro's Top 5 Stocks To Watch For Tues., May 19, 2020: TGT, EVBG, PSN, PRPL, SPLK",0,0,0,0,0,0,0,0,1,0,roundup
+4,BAC,Bank of America,2014-11-14,"13F from Viking Global Shows Alibaba Now Sixth Largest Equity Holding, New Stakes In Google, BofA, Sold Out Of Apple, BlackBerry",0,0,0,0,0,0,0,0,1,0,13F
+115,COP,ConocoPhillips,2016-04-28,ConocoPhillips Reports Adj. EPS $(0.95) vs $(1.05) Est.,0,1,0,0,0,0,0,0,0,0,
+339,NVDA,Nvidia,2019-06-06,"Barclays Maintains Overweight on NVIDIA, Lowers Price Target to $180",0,0,0,0,0,1,0,0,0,0,
+362,NVDA,Nvidia,2016-10-27,"Traders Passing Around Comment on NXP Semi Call: When Asked Why Do A Deal Now?, Exec Responded A Need for Automotive Driver Assist Processing, Machine Learning Capabilities; Seen as Positives for NVIDIA, Mobileye",0,0,0,0,0,0,0,0,1,0,commentary about another company's deal
+307,TGT,Target,2019-08-22,"UPDATE: Bank Of America Reiterates Buy On Target, Raises Target To $125 As Firm Notes 'It's STILL not too late to buy TGT'",0,0,0,0,0,1,0,0,0,0,
+337,NVDA,Nvidia,2011-04-29,Goldman Sachs Neutral On Nvidia Corp. (NVDA),0,0,0,0,0,1,0,0,0,1,"bare 'Goldman Neutral on Nvidia’, treated as reiterated rating"
+326,MRK,Merck,2017-04-07,Merck Reports Received CRL from FDA Related to TECOS Study with Sitagliptin,0,0,0,0,0,0,0,0,1,1,"FDA rejection letter (CRL), not approval, no label fits"
+108,TGT,Target,2020-03-25,"Target Corp CEO On CNBC Cornell Says 50% Of Stores Currently Hiring More Employees; Says Seeing Surge In Business Recently, Certain Categories Such As Household Essentials Up 50% Year Over Year In March",0,1,0,0,0,0,0,1,0,1,"CEO update on current business (QR) + stores hiring (workforce, OP)"
+255,NVDA,Nvidia,2017-05-11,Taiwan Semiconductor Obtains 12nm Chip Orders from Nvidia Silicon Motion Technology -DigiTimes,0,0,0,0,0,0,0,1,0,1,"rumor (DigiTimes), same case as 346"
+303,MRK,Merck,2016-06-27,Merck Gets CHMP Positive Opinion For KEYTRUDA For Advanced Non-Small Cell Lung Cancer Treatment,0,0,0,0,0,0,0,0,1,1,"CHMP opinion is a recommendation, not approval"
+62,COP,ConocoPhillips,2017-02-08,Andrew Keene Is Bullish On ConocoPhillips,0,0,0,0,0,0,0,0,1,0,"trader opinion, not a firm rating"
+363,NVDA,Nvidia,2012-02-08,Rambus and NVIDIA Sign Patent License Agreement,0,0,0,0,0,0,0,0,1,0,"patent license = partnership, no stake"
+230,BAC,Bank of America,2017-08-30,"BofA Shares Tick To Fresh Session Highs Over Last Few Mins., Now Up 1.7%, As Warren Buffett Appearing On Bloomberg TV Highlghting Seems 'Very Likely' Berkshire Will Not Sell Any BofA Shares",0,0,0,0,0,0,0,0,1,0,investor (Berkshire) news

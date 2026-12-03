@@ -1,0 +1,19 @@
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Mac system files
+.DS_Store
+
+# API keys and secrets
+.env
+
+# Editor temporary files
+*.swp
+
+NLP Final Project_ A Plain-English Guide - Claude_files/
