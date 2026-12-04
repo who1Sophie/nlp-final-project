@@ -1,6 +1,5 @@
 # NLP Final Project: A Plain-English Guide
 
-Written for Sophie, assuming no background in natural language processing. Covers what the project is, what data and code we have, who did what, and what is left.
 
 ## 1. The big picture in one minute
 
