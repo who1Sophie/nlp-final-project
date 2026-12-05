@@ -1,0 +1,22 @@
+source,source_type,our_label,note
+SentiFM,MergerAcquisition,MERGER_ACQUISITION,
+SentiFM,QuarterlyResults,QUARTERLY_RESULTS,
+SentiFM,BuyRating,ANALYST_RATING,
+SentiFM,TargetPrice,ANALYST_RATING,
+SentiFM,Dividend,SHAREHOLDER_RETURN,
+SentiFM,ShareRepurchase,SHAREHOLDER_RETURN,
+SentiFM,Profit,DROP,decided: dropped (many are forecasts or commentary, not reported results)
+SentiFM,SalesVolume,DROP,decided: dropped (many are forecasts or commentary, not reported results)
+SentiFM,Turnover,DROP,"trading volume of the share, not revenue"
+SentiFM,Debt,DROP,no matching type
+EDT,Acquisition (A),MERGER_ACQUISITION,
+EDT,Stock Repurchase (SR),SHAREHOLDER_RETURN,
+EDT,Regular Dividend (RD),SHAREHOLDER_RETURN,
+EDT,Dividend Increase (DI),SHAREHOLDER_RETURN,
+EDT,Special Dividend (SD),SHAREHOLDER_RETURN,
+EDT,Dividend Cut (DC),SHAREHOLDER_RETURN,decided: counted (a decision about the dividend or buyback)
+EDT,Clinical Trial (CT),DROP,no matching type
+EDT,New Contract (NC),DROP,no matching type
+EDT,Guidance Increase (GI),DROP,no matching type
+EDT,Stock Split (SS),DROP,no matching type
+EDT,Reverse Stock Split (RSS),DROP,no matching type
