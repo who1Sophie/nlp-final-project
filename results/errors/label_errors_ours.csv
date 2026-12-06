@@ -1,0 +1,37 @@
+label,kind,id,gold,pred,headline,annotator_unsure
+PRODUCT_LAUNCH,FN,529,PRODUCT_LAUNCH,NONE,"The Daily Biotech Pulse: Inovio's MERS Vaccine Data, Fast Track Designation For Erytech, FDA Approves Higher Dose Of Merck's Keytruda",0
+PRODUCT_LAUNCH,FN,555,PRODUCT_LAUNCH,NONE,"Merck's Insomnia Medicine BELSOMRA® (suvorexant) C-IV, the First and Only Orexin Receptor Antagonist, Now Available in the United States",0
+QUARTERLY_RESULTS,FP,13,NONE,QUARTERLY_RESULTS,"NVIDIA To Report Q3 Earnings On Thurs., Nov. 9 After Market Close",0
+QUARTERLY_RESULTS,FP,322,NONE,QUARTERLY_RESULTS,Big Oil Earnings Faceoff: Conoco Vs Exxon,0
+QUARTERLY_RESULTS,FP,486,NONE,QUARTERLY_RESULTS,Merck Says Global Cancer Sales Could Reach $120B by 2020,0
+QUARTERLY_RESULTS,FP,660,NONE,QUARTERLY_RESULTS,"US Stock Futures Mixed As Investors Await Earnings Reports, Economic Data; Merck Earnings In Focus",0
+QUARTERLY_RESULTS,FP,737,NONE,QUARTERLY_RESULTS,Option Alert: Nvidia Dec 30th 120 Calls: 2540 @ ASK $0.20: 6976 traded vs 2145 OI: Earnings 2/15 After Close (est) $111.74 Ref,0
+QUARTERLY_RESULTS,FP,797,NONE,QUARTERLY_RESULTS,Q4 Earnings Preview: ConocoPhillips,0
+QUARTERLY_RESULTS,FN,108,QUARTERLY_RESULTS;OPERATIONS,NONE,"Target Corp CEO On CNBC Cornell Says 50% Of Stores Currently Hiring More Employees; Says Seeing Surge In Business Recently, Certain Categories Such As Household Essentials Up 50% Year Over Year In March",1
+QUARTERLY_RESULTS,FN,206,QUARTERLY_RESULTS,NONE,Target Corp Says Saw Encouraging Early Results In Back-To-School And Back-To-College Categories,0
+QUARTERLY_RESULTS,FN,472,QUARTERLY_RESULTS,NONE,BofA Executive Says Loan Demand Reasonably Solid; Says Energy Weakness Supply-Driven Not Demand-Driven -Reuters,1
+QUARTERLY_RESULTS,FN,791,QUARTERLY_RESULTS,NONE,"NVIDIA Says Auto, Gaming, Hi-Pewrformance Computing Remains Health, Sees Very Soft Market For PC OEMS, Gaming Business Growing YoY In Q2",0
+LEGAL,FN,139,LEGAL,NONE,Bank Of America Settlement Approval Upheld By NY Court,0
+EXECUTIVE_CHANGE,FN,690,EXECUTIVE_CHANGE,NONE,Merck Announces Retirement of Chairman and Former CEO Richard T. Clark,0
+MERGER_ACQUISITION,FN,2,MERGER_ACQUISITION,NONE,ConocoPhillips Plans To Spin Off Refining Unit; Shares Jump 7% In Pre-Market,0
+MERGER_ACQUISITION,FN,205,MERGER_ACQUISITION,NONE,"Hearing ConocoPhillips Is Preparing To Offload Stake In Cenovus Energy As Early As June, Co. Held Discussions With Investment Banks To Appoint Advisers For Sale; Hearing Stake Is Worth ~C$2.7B",0
+MERGER_ACQUISITION,FN,556,MERGER_ACQUISITION,NONE,Merck Announces Sale of Consumer Care Business to Bayer for $14.2B,0
+MERGER_ACQUISITION,FN,769,MERGER_ACQUISITION,NONE,NVIDIA Has Filed With China Regulator SAMR For Approval For Mellanox Deal,1
+ANALYST_RATING,FP,478,NONE,ANALYST_RATING,Vetr Crowd Downgrades Nvidia To Hold,0
+ANALYST_RATING,FP,709,NONE,ANALYST_RATING,Citi Gives Thoughts On MRK’s 2010 Annual Briefing And Its $45.00 Price Target,1
+ANALYST_RATING,FN,10,ANALYST_RATING,NONE,"UPDATE: Morgan Stanley Upgrades Target To Equal-Weight As Firm Notes 'We still have concerns around TGT's medium-term margins, but they seem to be reflected in the stock's below-average valuation and risk/reward now looks more balanced'",0
+ANALYST_RATING,FN,15,ANALYST_RATING,NONE,"CFRA Maintains Hold, $115 Target On Target Continues To View Co. As 'high-quality, well managed' But Is 'reluctant to recommend purchase at the moment given TGT's 2019 outperformance (+100%) and exposure to more discretionary product categories'",0
+ANALYST_RATING,FN,337,ANALYST_RATING,NONE,Goldman Sachs Neutral On Nvidia Corp. (NVDA),1
+ANALYST_RATING,FN,607,ANALYST_RATING,NONE,JP Morgan Initiates ConocoPhillips With Underweight,0
+ANALYST_RATING,FN,663,ANALYST_RATING,NONE,"UPDATE: UBS Upgrades NVIDIA As Firm Notes 'Important Q's remain unanswered, but we believe the ~20% miss to FQ4:19 (Jan '19) revenue and -15% stock move finally sets the stage for a new positive revision cycle starting this summer'",0
+SHAREHOLDER_RETURN,FN,304,SHAREHOLDER_RETURN,NONE,Target Corporation Raises Quarterly Dividend From $0.62/Share To $0.64/Share,0
+SHAREHOLDER_RETURN,FN,790,SHAREHOLDER_RETURN,NONE,Nvidia Raises Dividend From $0.14 To $0.15,0
+OPERATIONS,FN,108,QUARTERLY_RESULTS;OPERATIONS,NONE,"Target Corp CEO On CNBC Cornell Says 50% Of Stores Currently Hiring More Employees; Says Seeing Surge In Business Recently, Certain Categories Such As Household Essentials Up 50% Year Over Year In March",1
+OPERATIONS,FN,167,OPERATIONS,NONE,Merck's Durham Site Receives US FDA License for Varicella Bulk,1
+OPERATIONS,FN,173,OPERATIONS,NONE,Target Corp Says Will Remodel At Least 300 More Stores And Another 300 In 2020,0
+OPERATIONS,FN,203,OPERATIONS,NONE,ConocoPhillips Awards Archer Contract for Mechanical Wireline Services on Norwegian Continental Shelf Until 2021,1
+OPERATIONS,FN,215,OPERATIONS,NONE,"Conoco CEO Jim Mulva Says Company ss Restarting Ops in Libya; Could Take Over a Year to Reach 350,000 B/D in Libya",0
+OPERATIONS,FN,255,OPERATIONS,NONE,Taiwan Semiconductor Obtains 12nm Chip Orders from Nvidia Silicon Motion Technology -DigiTimes,1
+OPERATIONS,FN,346,OPERATIONS,NONE,"Taiwan Semiconductor Manufacturing Receives Orders for HPC Chips from Nvidia, Qualcomm -DigiTimes",1
+OPERATIONS,FN,632,OPERATIONS,NONE,"Bloombergin Reporting ConocoPhillips Spokesperson Says Co. Temporarily Suspending Drilling New Wells in San Juan Basin, Says Will Watch Gas Prices and Drill Again as Soon as Possible",0
+OPERATIONS,FN,651,OPERATIONS,NONE,"Bank Of America Highlights Efforts To Modernize, Accelerate Expansion For Financial Centers: 90 New Financial Centers in 2019, 350 by 2021, Will Add 5,500 Financial Center Jobs, 500 Refurbished Financial Centers in 2019",0

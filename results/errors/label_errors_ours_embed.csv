@@ -1,0 +1,59 @@
+label,kind,id,gold,pred,headline,annotator_unsure
+PRODUCT_LAUNCH,FP,78,NONE,PRODUCT_LAUNCH,Merck Gets Priority FDA Review for KYTRUDA sBLA,1
+PRODUCT_LAUNCH,FP,167,OPERATIONS,PRODUCT_LAUNCH,Merck's Durham Site Receives US FDA License for Varicella Bulk,1
+PRODUCT_LAUNCH,FP,221,NONE,PRODUCT_LAUNCH,Merck Reports KEYTRUDA Significantly Improved Overall Survival Compared To Chemotherapy In Patients With Advanced Esophageal Or Esophagogastric Junction Carcnimoa Whose Tumors Express PD-L1,0
+PRODUCT_LAUNCH,FP,239,NONE,PRODUCT_LAUNCH,Avanir Pharmaceuticals Announces Diabetes Co-Promotion Agreement with Merck,0
+PRODUCT_LAUNCH,FP,303,NONE,PRODUCT_LAUNCH,Merck Gets CHMP Positive Opinion For KEYTRUDA For Advanced Non-Small Cell Lung Cancer Treatment,1
+PRODUCT_LAUNCH,FP,314,NONE,PRODUCT_LAUNCH;LEGAL,Merck and Eli Lilly Announce Agreement For Collaboration on Cancer Clinical Trial,0
+PRODUCT_LAUNCH,FP,323,NONE,PRODUCT_LAUNCH,Merck Receives Breakthrough Therapy Designation from U.S.FDA for KEYTRUDA(R) (pembrolizumab) in Advanced Colorectal Cancer,1
+PRODUCT_LAUNCH,FP,326,NONE,PRODUCT_LAUNCH,Merck Reports Received CRL from FDA Related to TECOS Study with Sitagliptin,1
+PRODUCT_LAUNCH,FP,431,NONE,PRODUCT_LAUNCH,Incyte and Merck Says Phase 3 ECHO-301/KEYNOTE-252 Study Did Not Meet The Primary Endpoint Of Improving Progression-Free Survival,0
+PRODUCT_LAUNCH,FP,489,NONE,PRODUCT_LAUNCH,Merck Issues Update on Phase III Trial for Preladenant,0
+PRODUCT_LAUNCH,FP,526,NONE,PRODUCT_LAUNCH,NVIDIA Introduces First Unified Computing Platform for Both AI and High Performance Computing,0
+PRODUCT_LAUNCH,FP,554,NONE,PRODUCT_LAUNCH,REMINDER: Merck Has FDA PDUFA Date Tomorrow October 6th For GARDASIL sBLA,0
+PRODUCT_LAUNCH,FP,624,NONE,PRODUCT_LAUNCH,OncoSec Announces Clinical Collaboration with Merck to Evaluate Combination of ImmunoPulse IL-12 and KEYTRUDA for Triple Negative Breast Cancer,0
+QUARTERLY_RESULTS,FP,1,SHAREHOLDER_RETURN,QUARTERLY_RESULTS;SHAREHOLDER_RETURN,"Bank Of America Raises Qtr. Dividend From $0.075/Share To $0.12/Share, Announces $12B Share Buyback",0
+QUARTERLY_RESULTS,FP,10,ANALYST_RATING,QUARTERLY_RESULTS;ANALYST_RATING,"UPDATE: Morgan Stanley Upgrades Target To Equal-Weight As Firm Notes 'We still have concerns around TGT's medium-term margins, but they seem to be reflected in the stock's below-average valuation and risk/reward now looks more balanced'",0
+QUARTERLY_RESULTS,FP,13,NONE,QUARTERLY_RESULTS,"NVIDIA To Report Q3 Earnings On Thurs., Nov. 9 After Market Close",0
+QUARTERLY_RESULTS,FP,292,NONE,QUARTERLY_RESULTS,Analysts Sentiment On Nvidia Ahead Of Q2 Earnings,0
+QUARTERLY_RESULTS,FP,473,NONE,QUARTERLY_RESULTS,Conocophillips Says 2013 Capital Budget is $15.8B,1
+QUARTERLY_RESULTS,FP,663,ANALYST_RATING,QUARTERLY_RESULTS,"UPDATE: UBS Upgrades NVIDIA As Firm Notes 'Important Q's remain unanswered, but we believe the ~20% miss to FQ4:19 (Jan '19) revenue and -15% stock move finally sets the stage for a new positive revision cycle starting this summer'",0
+QUARTERLY_RESULTS,FP,761,NONE,QUARTERLY_RESULTS,"Shares Of Nvidia Slightly Higher Following Report Of Shortages, Higher Pricing",1
+QUARTERLY_RESULTS,FP,797,NONE,QUARTERLY_RESULTS,Q4 Earnings Preview: ConocoPhillips,0
+QUARTERLY_RESULTS,FN,74,QUARTERLY_RESULTS,NONE,Mid-Day Market Update: Crude Oil Down Over 3%; NVIDIA Shares Jump On Earnings Beat,0
+QUARTERLY_RESULTS,FN,108,QUARTERLY_RESULTS;OPERATIONS,OPERATIONS,"Target Corp CEO On CNBC Cornell Says 50% Of Stores Currently Hiring More Employees; Says Seeing Surge In Business Recently, Certain Categories Such As Household Essentials Up 50% Year Over Year In March",1
+QUARTERLY_RESULTS,FN,206,QUARTERLY_RESULTS,NONE,Target Corp Says Saw Encouraging Early Results In Back-To-School And Back-To-College Categories,0
+LEGAL,FP,314,NONE,PRODUCT_LAUNCH;LEGAL,Merck and Eli Lilly Announce Agreement For Collaboration on Cancer Clinical Trial,0
+EXECUTIVE_CHANGE,FN,690,EXECUTIVE_CHANGE,NONE,Merck Announces Retirement of Chairman and Former CEO Richard T. Clark,0
+MERGER_ACQUISITION,FP,12,NONE,MERGER_ACQUISITION,Sanofi-aventis and Merck Appoint CEO for Joint Venture,0
+MERGER_ACQUISITION,FP,42,NONE,MERGER_ACQUISITION,"'Citron accepting a challenge. @jimcramer has famously named his dog Nvidia. If $NVDA is trading over $230 in 12 months, Citron will donate $230k to the Humane Society...'",0
+MERGER_ACQUISITION,FP,203,OPERATIONS,MERGER_ACQUISITION,ConocoPhillips Awards Archer Contract for Mechanical Wireline Services on Norwegian Continental Shelf Until 2021,1
+MERGER_ACQUISITION,FP,220,NONE,MERGER_ACQUISITION,"ConocoPhillips Reports Concluded '18 Winter Exploration, Appraisal Program In Alaska",0
+MERGER_ACQUISITION,FP,235,SHAREHOLDER_RETURN,MERGER_ACQUISITION;SHAREHOLDER_RETURN,Target Corporation Reports $5B Buyback,0
+MERGER_ACQUISITION,FP,238,NONE,MERGER_ACQUISITION,Merck Shares Up 3.3% After Announcing Oncology Collaboration With AstraZeneca,1
+MERGER_ACQUISITION,FP,250,ANALYST_RATING,MERGER_ACQUISITION,MKM Partners Initiates Coverage On ConocoPhillips with Buy Rating,0
+MERGER_ACQUISITION,FP,290,NONE,MERGER_ACQUISITION,Appaloosa Management Increases Bank Of America Stake From 650K Shares To 1.91M Shares,0
+MERGER_ACQUISITION,FP,329,ANALYST_RATING,MERGER_ACQUISITION;ANALYST_RATING,"Citigroup Maintains Buy on Bank of America, Raises PT to $16.00",0
+MERGER_ACQUISITION,FP,362,NONE,MERGER_ACQUISITION,"Traders Passing Around Comment on NXP Semi Call: When Asked Why Do A Deal Now?, Exec Responded A Need for Automotive Driver Assist Processing, Machine Learning Capabilities; Seen as Positives for NVIDIA, Mobileye",0
+MERGER_ACQUISITION,FP,363,NONE,MERGER_ACQUISITION,Rambus and NVIDIA Sign Patent License Agreement,0
+MERGER_ACQUISITION,FP,391,NONE,MERGER_ACQUISITION,Filing from BofA Shows Registration for $109.9B Mixed Securities Shelf Offering,0
+MERGER_ACQUISITION,FP,543,NONE,MERGER_ACQUISITION,ConocoPhillips Focuses on Shale Gas,0
+MERGER_ACQUISITION,FP,564,LEGAL,LEGAL;MERGER_ACQUISITION,New York Attorney General Reports $42M Settlement With BofA Related To Fradulent Masking Scheme In Bank's Electronic Trading Unit,0
+MERGER_ACQUISITION,FP,565,NONE,MERGER_ACQUISITION,From Conference Call: Conoco CEO Says May Slow Exploration Spending Amid Lower Price; Drilling Cost To Come Down With Oil Price,1
+MERGER_ACQUISITION,FP,575,ANALYST_RATING,MERGER_ACQUISITION;ANALYST_RATING,"Citigroup Reiterates Buy Rating, $67 PT on ConocoPhillips",0
+MERGER_ACQUISITION,FP,629,NONE,MERGER_ACQUISITION,Merck Millipore Strengthens Bioscience Business by acquiring Amnis Corporation,1
+MERGER_ACQUISITION,FP,704,NONE,MERGER_ACQUISITION,"Target Corp Executive Officer Mark J. Tritton Reports Open Market Sale Of 15,000 Common Shares On Aug 26 At $105/Share",0
+ANALYST_RATING,FP,709,NONE,ANALYST_RATING,Citi Gives Thoughts On MRK’s 2010 Annual Briefing And Its $45.00 Price Target,1
+ANALYST_RATING,FN,250,ANALYST_RATING,MERGER_ACQUISITION,MKM Partners Initiates Coverage On ConocoPhillips with Buy Rating,0
+ANALYST_RATING,FN,271,ANALYST_RATING,NONE,Sterne Agee Maintains Neutral Rating On NVIDIA,0
+ANALYST_RATING,FN,337,ANALYST_RATING,NONE,Goldman Sachs Neutral On Nvidia Corp. (NVDA),1
+ANALYST_RATING,FN,608,ANALYST_RATING,NONE,Bernstein Downgrades Target Corporation Common Stock to Market Perform,0
+ANALYST_RATING,FN,663,ANALYST_RATING,QUARTERLY_RESULTS,"UPDATE: UBS Upgrades NVIDIA As Firm Notes 'Important Q's remain unanswered, but we believe the ~20% miss to FQ4:19 (Jan '19) revenue and -15% stock move finally sets the stage for a new positive revision cycle starting this summer'",0
+OPERATIONS,FP,485,NONE,OPERATIONS,ConocoPhillips Volume Spike,0
+OPERATIONS,FP,590,NONE,OPERATIONS,Nvidia Analyst Says Pandemic Creates More Data Center Demand,0
+OPERATIONS,FP,633,NONE,OPERATIONS,More Bank of America Executives May Leave Co,1
+OPERATIONS,FN,167,OPERATIONS,PRODUCT_LAUNCH,Merck's Durham Site Receives US FDA License for Varicella Bulk,1
+OPERATIONS,FN,203,OPERATIONS,MERGER_ACQUISITION,ConocoPhillips Awards Archer Contract for Mechanical Wireline Services on Norwegian Continental Shelf Until 2021,1
+OPERATIONS,FN,215,OPERATIONS,NONE,"Conoco CEO Jim Mulva Says Company ss Restarting Ops in Libya; Could Take Over a Year to Reach 350,000 B/D in Libya",0
+OPERATIONS,FN,255,OPERATIONS,NONE,Taiwan Semiconductor Obtains 12nm Chip Orders from Nvidia Silicon Motion Technology -DigiTimes,1
+OPERATIONS,FN,346,OPERATIONS,NONE,"Taiwan Semiconductor Manufacturing Receives Orders for HPC Chips from Nvidia, Qualcomm -DigiTimes",1

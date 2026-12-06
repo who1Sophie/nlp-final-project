@@ -111,8 +111,9 @@ All code is in a folder called `event_detection`. It is plain Python.
 | `data.py`           | Reads the CSV files, builds the answer matrix, masks company names, and writes prediction files in the format your teammate asked for |
 | `baselines.py`      | Two simple yardsticks (below)                                                                                                         |
 | `classifier.py`     | The main model (below)                                                                                                                |
-| `score.py`          | Computes precision, recall, F1 for each label, plus macro-F1 and micro-F1                                                             |
+| `score.py` | Computes precision, recall, F1 for each label, plus macro-F1 and micro-F1, with bootstrap 95% ranges. Can be run directly on prediction files (see section 7) |
 | `embed_classifier.py` | The light tier-3 model: sentence embeddings + logistic regression |
+| `error_analysis.py` | Lists every dev headline a model got wrong, by error type and by label, and where two models disagree. Writes CSVs to `results/errors/` |
 | `tune.py` | Tries 30 TF-IDF model settings and shows which scores best on dev; `--embed` tries 5 C values for the embedding model |
 | `run_experiment.py` | Runs one of the three experiments and writes `pred_<setting>_dev.csv` (or `pred_<setting>_embed_dev.csv` with `--model embed`) |
 
@@ -235,6 +236,60 @@ python3 run_experiment.py --model embed --setting ours --train data/train.csv --
 
 For (b) and (c), add `--external data/external_train.csv` and change `--setting`, as in section 6. The first run downloads the small model (about 90 MB).
 
+### How sure are these numbers? (bootstrap 95% ranges)
+
+`score.py` now resamples the 200 dev headlines 2,000 times and reports the range the score falls in 95% of the time. Wide ranges mean "could easily be different on other headlines".
+
+| Prediction file | Macro-F1 | 95% range | Micro-F1 | 95% range |
+| --- | --- | --- | --- | --- |
+| TF-IDF (a) ours | 0.474 | 0.316–0.548 | 0.753 | 0.667–0.828 |
+| TF-IDF (b) external | 0.186 | 0.133–0.230 | 0.335 | 0.255–0.411 |
+| TF-IDF (c) ours + external | 0.481 | 0.347–0.525 | 0.690 | 0.599–0.769 |
+| Embeddings (a) ours | 0.591 | 0.474–0.654 | 0.704 | 0.625–0.770 |
+| Embeddings (b) external | 0.262 | 0.182–0.310 | 0.427 | 0.354–0.504 |
+| Embeddings (c) ours + external | 0.461 | 0.356–0.528 | 0.575 | 0.490–0.650 |
+
+The single-file ranges overlap a lot, so to compare two models use the **paired** comparison (same resampled headlines for both). Embeddings (a) vs TF-IDF (a): macro-F1 difference +0.005 to +0.274, embeddings better in 98% of resamples; micro-F1 difference −0.137 to +0.044, embeddings better in only 14%.
+
+The macro-F1 ranges are lopsided (the score sits near the top of its range), because many resamples contain zero examples of a rare label, which then scores 0.
+
+```bash
+# scores + ranges for any number of files
+python3 score.py data/dev.csv results/pred_ours_dev.csv results/pred_ours_embed_dev.csv
+# head-to-head comparison of two files
+python3 score.py data/dev.csv results/pred_ours_dev.csv --compare results/pred_ours_embed_dev.csv
+```
+
+### Error analysis (dev, setting (a))
+
+```bash
+python3 error_analysis.py --gold data/dev.csv --pred results/pred_ours_embed_dev.csv --other results/pred_ours_dev.csv --out results/errors
+```
+
+Files in `results/errors/`: `errors_<model>.csv` (every wrong headline, with gold, prediction, error type and the annotator's unsure flag and notes), `label_errors_<model>.csv` (false positives and misses per label), and `disagreements.csv` (headlines where TF-IDF and embeddings differ, and who was right).
+
+**The two models make opposite kinds of mistakes.**
+
+| | TF-IDF (a) | Embeddings (a) |
+| --- | --- | --- |
+| Headlines wrong (of 200) | 35 | 53 |
+| False event (gold NONE, predicted an event) | 8 | 33 |
+| Missed event (gold has an event, predicted NONE) | 27 | 9 |
+| Wrong label (both have events, different labels) | 0 | 11 |
+
+TF-IDF is cautious: it misses events, especially OPERATIONS (all 9 missed). Embeddings are eager: they find more events, including rare ones, but also tag headlines that are not events. Macro-F1 rewards finding rare labels, so embeddings win on it; micro-F1 rewards being right on the many NONE headlines, so TF-IDF wins on that. Where the two disagree (65 headlines), TF-IDF was right 39 times, embeddings 21, both wrong 5.
+
+**Main error patterns for embeddings (a):**
+
+1. **Drug news tagged PRODUCT_LAUNCH (12 of 13 false PRODUCT_LAUNCH tags are Merck).** FDA priority reviews, breakthrough designations, trial results and collaborations were all predicted as product launches. In train, 4 of the 6 PRODUCT_LAUNCH examples are drug approvals, while very similar headlines about reviews, trials and designations are NONE. The model learned "drug regulatory news" but cannot tell a final approval from an earlier step with 6 examples. TF-IDF made none of these mistakes. This is a good example for the paper: the label boundary is fine-grained and depends on the industry.
+2. **"Deal-like" headlines tagged MERGER_ACQUISITION (18 false tags).** Joint ventures, collaborations, patent licenses, contracts, an investor increasing its stake, a shelf offering, and an executive selling shares. These share vocabulary with M&A (agreement, stake, shares, acquire) but are not acquisitions. One is a near-miss for a different reason: "Merck Millipore … acquiring Amnis" is about Merck KGaA, a different company from the dev company Merck, so gold NONE is correct.
+3. **Earnings previews tagged QUARTERLY_RESULTS.** "NVIDIA To Report Q3 Earnings On Thurs.", "Q4 Earnings Preview: ConocoPhillips", "Analysts Sentiment On Nvidia Ahead Of Q2 Earnings". The model sees "earnings" and "Q3" but not that the results have not happened yet.
+4. **OPERATIONS is ambiguous even for humans.** Missed: chip orders that Taiwan Semiconductor received *from* Nvidia, a contract Conoco awarded, an FDA site license. False tags: "Volume Spike", "Executives May Leave". Whether something counts as the company's own operations is a judgment call.
+5. **Short analyst headlines missed.** "Sterne Agee Maintains Neutral Rating On NVIDIA", "Goldman Sachs Neutral On Nvidia Corp.", "Bernstein Downgrades Target Corporation …" were predicted NONE, even though ANALYST_RATING is otherwise strong (F1 0.91).
+6. **Errors cluster on headlines the annotator was unsure about.** 17 of the 53 wrong headlines (32%) were marked unsure, versus 25 of 200 (12.5%) in all of dev. For TF-IDF it is 9 of 35 (26%). Part of the "error" is real label ambiguity, not model failure.
+
+**What this suggests (for the paper, not for more tuning):** the embedding model's extra mistakes come from labels whose boundary depends on details (approval vs. review, acquisition vs. collaboration, results vs. preview) that 6–27 training examples cannot teach. More labeled examples of exactly these near-misses, or clearer labeling rules, would likely help more than a different model.
+
 ## 8. Who did what
 
 ### Your teammate (Uurdmandakh)
@@ -258,6 +313,7 @@ The proposal also names Syed for annotation and error analysis.
 - Tuned the model on dev, ran experiment (a), and produced `pred_ours_dev.csv`.
 - Ran experiments (b) and (c) with the same frozen setting on the external data, and produced `pred_external_dev.csv` and `pred_ours_plus_external_dev.csv`.
 - Built the light tier-3 model (sentence embeddings), tuned C on dev, and ran all three settings (`pred_*_embed_dev.csv`).
+- Added bootstrap 95% ranges to `score.py` and wrote `error_analysis.py`; summarized the main error patterns (section 7).
 
 ### What only you can do
 
@@ -268,7 +324,7 @@ The proposal also names Syed for annotation and error analysis.
 
 1. **Decide with the team** how to report macro-F1 (all 8 labels or only labels that appear in the file). Dev has all 8, but test might not.
 3. **Decide what goes to the test run:** which setting ((a) or (c)) and which model (TF-IDF, embeddings, or both). Choose from the dev results and fix it *before* looking at test. Send your teammate the embedding prediction files (`results/pred_*_embed_dev.csv`) too.
-4. **Error analysis** (Syed, per the proposal). Good starting points: the extra false MERGER_ACQUISITION predictions in (c), and the labels that always score 0 (OPERATIONS, PRODUCT_LAUNCH, EXECUTIVE_CHANGE).
+4. **Error analysis:** first pass done (section 7 and `results/errors/`). Syed can build on it: check the false PRODUCT_LAUNCH, MERGER_ACQUISITION and QUARTERLY_RESULTS headlines, and the 17 errors on headlines the annotator marked unsure.
 5. **Full transformer (optional):** the light version is done. Fine-tuning BERT on Colab is extra, only if time allows.
 6. **The single test run with the team, then the paper.**
 
