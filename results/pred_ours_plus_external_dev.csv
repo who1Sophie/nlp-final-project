@@ -1,0 +1,201 @@
+id,date,sentence,labels
+1,2017-06-28,"Bank Of America Raises Qtr. Dividend From $0.075/Share To $0.12/Share, Announces $12B Share Buyback",SHAREHOLDER_RETURN
+2,2011-07-14,ConocoPhillips Plans To Spin Off Refining Unit; Shares Jump 7% In Pre-Market,NONE
+4,2014-11-14,"13F from Viking Global Shows Alibaba Now Sixth Largest Equity Holding, New Stakes In Google, BofA, Sold Out Of Apple, BlackBerry",MERGER_ACQUISITION
+10,2019-05-20,"UPDATE: Morgan Stanley Upgrades Target To Equal-Weight As Firm Notes 'We still have concerns around TGT's medium-term margins, but they seem to be reflected in the stock's below-average valuation and risk/reward now looks more balanced'",ANALYST_RATING
+12,2010-07-27,Sanofi-aventis and Merck Appoint CEO for Joint Venture,NONE
+13,2017-10-26,"NVIDIA To Report Q3 Earnings On Thurs., Nov. 9 After Market Close",QUARTERLY_RESULTS
+15,2020-03-03,"CFRA Maintains Hold, $115 Target On Target Continues To View Co. As 'high-quality, well managed' But Is 'reluctant to recommend purchase at the moment given TGT's 2019 outperformance (+100%) and exposure to more discretionary product categories'",NONE
+16,2018-05-03,Barclays Upgrades Nvidia to Overweight from Equal Weight; Raises PT to $280 from $265,ANALYST_RATING
+18,2014-09-16,#Premarket Prep Technical Update - Merck Trading Higher,NONE
+34,2018-03-12,"Stocks That Made New 52-Wk Highs This Morning Include: Edward Lifesciences, Raymond James, NVIDIA, Goldman Sachs, Fastenal, Intercontinental Exchange, Xilinx, CBRE, Bank of America, Oracle, KeyCorp, Intuit, and IHS Markit",NONE
+42,2018-04-13,"'Citron accepting a challenge. @jimcramer has famously named his dog Nvidia. If $NVDA is trading over $230 in 12 months, Citron will donate $230k to the Humane Society...'",NONE
+51,2018-05-15,13F From David Tepper's Appaloosa Shows New 150K Share Stake In NVIDIA,NONE
+55,2019-02-26,"UPDATE: Merck, AstraZeneca Report Phase III POLO Trial Met Primary Endpoint",NONE
+61,2020-06-11,"Benzinga Pro's Top 5 Stocks To Watch For Thurs., Jun. 11, 2020: TGT, LTRN, GNUS, LULU, EDU",NONE
+62,2017-02-08,Andrew Keene Is Bullish On ConocoPhillips,NONE
+74,2016-11-11,Mid-Day Market Update: Crude Oil Down Over 3%; NVIDIA Shares Jump On Earnings Beat,NONE
+78,2017-05-23,Merck Gets Priority FDA Review for KYTRUDA sBLA,NONE
+80,2009-10-30,"Tom Gayner Portfolio Focus (MKL, BRK.A, MCD, KO, PG, CPB, ABT, MSFT,MSFT, MAR, SYY, CXMSF, CVA, COP, NYX, CBG, FR)",NONE
+83,2017-02-17,"Bank Of America, Cisco, Priceline: Fast Money Picks For February 17",NONE
+97,2011-03-22,"Zings Of The Day (SNY, MRK, AAPL, AMZN)",NONE
+108,2020-03-25,"Target Corp CEO On CNBC Cornell Says 50% Of Stores Currently Hiring More Employees; Says Seeing Surge In Business Recently, Certain Categories Such As Household Essentials Up 50% Year Over Year In March",NONE
+111,2020-05-19,"Benzinga Pro's Top 5 Stocks To Watch For Tues., May 19, 2020: TGT, EVBG, PSN, PRPL, SPLK",NONE
+113,2015-10-05,"Option Alert: $COP Jan $60 Call; 10,000 Contracts Above Ask @$0.75; Now $51.58",NONE
+115,2016-04-28,ConocoPhillips Reports Adj. EPS $(0.95) vs $(1.05) Est.,QUARTERLY_RESULTS
+118,2014-01-30,UPDATE: ConocoPhillips Posts Rise In Q4 Profit,QUARTERLY_RESULTS
+120,2014-09-09,"Bank of America Upgrades ConocoPhillips to Neutral, Raises PO to $90.00",ANALYST_RATING
+139,2015-03-05,Bank Of America Settlement Approval Upheld By NY Court,LEGAL
+142,2018-11-20,Target Corporation Sees FY18 Adj. EPS $5.30-$5.50 vs $5.41 Est.,QUARTERLY_RESULTS
+143,2015-04-09,Why BofA Still Loves ConocoPhillips,NONE
+146,2015-04-30,ConocoPhillips Reports Q1 Adj. Loss of $0.18/Share vs Loss of $0.22/Share Est.,QUARTERLY_RESULTS
+147,2018-03-13,"Alibaba, Intel, Nvidia, US Steel: 'Fast Money' Picks For March 13",NONE
+150,2016-09-15,"UPDATE: Pfizer, Merck's VERTIS SITA2 Also Achieved 4 Secondary Endpoints",NONE
+161,2010-11-15,"Stocks To Watch For November 15 (JWN, LOW, URBN, MRK, GYMB)",NONE
+162,2017-10-09,"Pre-Market Imbalance Update: GE Shares 198K To Buy, Macy's 75K To Buy, Pfizer 71K To Sell, Merck 56K To Buy, Citi 50K To Buy, P&G 40K To Buy, ExxonMobil 38K To Sell, Barrick Gold 30K To Buy, BofA 28K To Buy, Chevron 25K To Sell, JP Morgan 10K To Buy",ANALYST_RATING
+163,2014-11-17,"ConocoPhillips VP Hirshberg Buys 9,000 Shares @$69.95/Share -Form 4",NONE
+167,2013-09-04,Merck's Durham Site Receives US FDA License for Varicella Bulk,NONE
+173,2019-03-05,Target Corp Says Will Remodel At Least 300 More Stores And Another 300 In 2020,NONE
+183,2019-09-23,Target Corp shares are trading slightly higher. Not seeing any news to explain price action.,NONE
+188,2015-04-22,"South State Reports Purchase of 13 Branches from BofA, Terms Not Disclosed",NONE
+191,2019-08-22,"UPDATE: Morgan Stanley Maintains Equal-Weight On Target, Raises Target To $107 As Firm Notes Co's 'Banner Q2 and raised 2019 guide are evidence TGT's formula (anchored by curated merchandise and customer friendly fulfillment) is working'",ANALYST_RATING
+193,2015-05-29,Initial Study Evaluating DNA Mismatch Repair as Genetic Guide for Immunotherapy Treatment with Merck's KEYTRUDA (pembrolizumab) Showcased at 2015 ASCO Annual Meeting and Published in the New England Journal of Medicine,MERGER_ACQUISITION
+202,2019-01-15,"Bank of America, Goldman Sachs And Morgan Stanley Cap Off Week Of Big Bank Earnings",NONE
+203,2016-04-08,ConocoPhillips Awards Archer Contract for Mechanical Wireline Services on Norwegian Continental Shelf Until 2021,MERGER_ACQUISITION
+204,2017-08-22,"Premarket Prep Host Dennis Dick Tweets: Notable opening imbalances: $SQ +113K, $BABA +110K, $BAC +194K, $S +195K, $M +111K, $NKE +53K, $TWX -41K, $SNAP +95K",NONE
+205,2018-06-04,"Hearing ConocoPhillips Is Preparing To Offload Stake In Cenovus Energy As Early As June, Co. Held Discussions With Investment Banks To Appoint Advisers For Sale; Hearing Stake Is Worth ~C$2.7B",MERGER_ACQUISITION
+206,2019-08-21,Target Corp Says Saw Encouraging Early Results In Back-To-School And Back-To-College Categories,NONE
+215,2011-12-06,"Conoco CEO Jim Mulva Says Company ss Restarting Ops in Libya; Could Take Over a Year to Reach 350,000 B/D in Libya",NONE
+217,2016-12-28,Technical Alert: Merck Lower,NONE
+220,2018-04-16,"ConocoPhillips Reports Concluded '18 Winter Exploration, Appraisal Program In Alaska",NONE
+221,2018-11-14,Merck Reports KEYTRUDA Significantly Improved Overall Survival Compared To Chemotherapy In Patients With Advanced Esophageal Or Esophagogastric Junction Carcnimoa Whose Tumors Express PD-L1,NONE
+224,2018-11-20,Target Corporation Reports Q3 Comparable Sales Growth 5.1% And Comparable Traffic Growth Of 5.3%,QUARTERLY_RESULTS
+230,2017-08-30,"BofA Shares Tick To Fresh Session Highs Over Last Few Mins., Now Up 1.7%, As Warren Buffett Appearing On Bloomberg TV Highlghting Seems 'Very Likely' Berkshire Will Not Sell Any BofA Shares",NONE
+235,2019-09-19,Target Corporation Reports $5B Buyback,NONE
+238,2017-07-27,Merck Shares Up 3.3% After Announcing Oncology Collaboration With AstraZeneca,NONE
+239,2013-08-12,Avanir Pharmaceuticals Announces Diabetes Co-Promotion Agreement with Merck,NONE
+241,2019-05-01,"Bank of America Maintains Buy on Merck & Company, Inc. Common Stock (new), Raises Price Target to $91",ANALYST_RATING
+242,2019-03-05,"Target Corporation Sees Q1 EPS $1.32-$1.52 vs $1.43 Est., Sees FY19 EPS $5.75-$6.05",QUARTERLY_RESULTS
+250,2019-12-06,MKM Partners Initiates Coverage On ConocoPhillips with Buy Rating,ANALYST_RATING
+251,2020-03-03,"Benzinga Pro's Top 6 Stocks To Watch For Tues., Mar. 3, 2020: TGT, BYND, UBER, NOVN, QRVO, HTBX",NONE
+254,2018-10-01,ConocoPhillips Reports Deal To Sell Interest In Greater Sunrise Fields To Gov't. Of Timor-Leste For $350M,MERGER_ACQUISITION
+255,2017-05-11,Taiwan Semiconductor Obtains 12nm Chip Orders from Nvidia Silicon Motion Technology -DigiTimes,NONE
+256,2017-05-17,Merck's Glucophage SR Has Received Label Extension to Include Patients at High Risk of Type-2 Diabetes within UK,NONE
+271,2011-05-13,Sterne Agee Maintains Neutral Rating On NVIDIA,ANALYST_RATING
+273,2014-07-15,3 Reasons To Write Covered Call Options On ConocoPhillips,NONE
+276,2016-06-17,Option Alert: NVDA Fri 6/24 47.0 Puts (Wkly) Sweep: 749 @ ASK $0.95: 2346 traded vs 136 OI: Earnings 8/4 $46.92 Ref,NONE
+278,2018-02-14,13F From David Tepper's Appaloosa Shows Raised Stake In BofA From ~6.3M Shares To 17.15M Shares,NONE
+287,2019-10-10,"JP Morgan Maintains Overweight on Bank of America, Lowers Price Target to $30",ANALYST_RATING
+290,2015-08-14,Appaloosa Management Increases Bank Of America Stake From 650K Shares To 1.91M Shares,NONE
+292,2017-08-10,Analysts Sentiment On Nvidia Ahead Of Q2 Earnings,NONE
+295,2019-01-09,"Jim Cramer Advises His Viewers On Bank Of America, Tilray, Under Armour And More",NONE
+301,2011-12-29,"Fast Money Picks For December 30th (COP, CVI, AAPL, KO)",NONE
+303,2016-06-27,Merck Gets CHMP Positive Opinion For KEYTRUDA For Advanced Non-Small Cell Lung Cancer Treatment,MERGER_ACQUISITION
+304,2018-06-13,Target Corporation Raises Quarterly Dividend From $0.62/Share To $0.64/Share,SHAREHOLDER_RETURN
+306,2019-05-23,"JP Morgan Upgrades Target Corporation Common Stock to Overweight, Raises Price Target to $100",ANALYST_RATING
+307,2019-08-22,"UPDATE: Bank Of America Reiterates Buy On Target, Raises Target To $125 As Firm Notes 'It's STILL not too late to buy TGT'",ANALYST_RATING
+313,2013-07-05,"Can Microsoft's Surface 2 Save NVIDIA's Tegra 4? (MSFT, NVDA)",NONE
+314,2015-01-13,Merck and Eli Lilly Announce Agreement For Collaboration on Cancer Clinical Trial,MERGER_ACQUISITION
+316,2016-10-20,"eBay, Schlumberger, Bank of America, Amphenol: Fast Money Picks For October 20",NONE
+320,2017-10-19,"Seeing Notable Opening Imbalances, Snap 266K Shares To Sell, Square 138K Shares To Sell, Alibaba 86K Shares to Sell, Bank of America 546K Shares to Sell, Citi 108K Shares to Sell, JP Morgan 83K Shares to Sell, Verizon 215 Shares to Buy",NONE
+321,2018-07-03,PreMarket Prep Opening NYSE Imbalance Update: GE 348k Shares To Sell; Bank Of America 165k to Sell; Citigroup 45k To Sell,NONE
+322,2016-01-31,Big Oil Earnings Faceoff: Conoco Vs Exxon,NONE
+323,2015-11-02,Merck Receives Breakthrough Therapy Designation from U.S.FDA for KEYTRUDA(R) (pembrolizumab) in Advanced Colorectal Cancer,NONE
+326,2017-04-07,Merck Reports Received CRL from FDA Related to TECOS Study with Sitagliptin,NONE
+329,2016-04-17,"Citigroup Maintains Buy on Bank of America, Raises PT to $16.00",ANALYST_RATING
+331,2018-06-18,S&P Dow Jones Indices Announces 'NVIDIA Set to Join S&P 100; FleetCor Technologies to Join S&P 500; Penn Virginia to Join S&P SmallCap 600',NONE
+332,2016-04-13,"Earnings: BAC, WFC Next Up in the Beleaguered Banks Line",QUARTERLY_RESULTS
+337,2011-04-29,Goldman Sachs Neutral On Nvidia Corp. (NVDA),NONE
+339,2019-06-06,"Barclays Maintains Overweight on NVIDIA, Lowers Price Target to $180",ANALYST_RATING
+341,2018-04-25,PreMarket Prep Opening NYSE Imbalance Update: Verizon 90k Shares To Sell; Pfizer 164k Shares To Sell; Bank Of America 105k Shares To Sell; Altria 68 To Sell; Walmart 19k To Sell; Square 203k Shares To Buy,NONE
+346,2017-03-13,"Taiwan Semiconductor Manufacturing Receives Orders for HPC Chips from Nvidia, Qualcomm -DigiTimes",NONE
+357,2020-04-23,"Benzinga Pro's Top 5 Stocks To Watch For Thurs., Apr. 23, 2020: TGT, MAR, ZM, GOOD, BECN",NONE
+362,2016-10-27,"Traders Passing Around Comment on NXP Semi Call: When Asked Why Do A Deal Now?, Exec Responded A Need for Automotive Driver Assist Processing, Machine Learning Capabilities; Seen as Positives for NVIDIA, Mobileye",MERGER_ACQUISITION
+363,2012-02-08,Rambus and NVIDIA Sign Patent License Agreement,MERGER_ACQUISITION
+369,2017-10-30,"Najarian Brothers See Unusual Options Activity In Melco, Pfizer, Nvidia and Abbvie",NONE
+370,2015-05-07,NVIDIA Sees Q2 Sales $1.01B +/- 2%,QUARTERLY_RESULTS
+379,2009-09-21,Cantor Fitzgerald Likes Conoco Phillips (COP) And Chevron (CVX),NONE
+384,2019-05-23,"UBS Maintains Neutral on Target Corporation Common Stock, Raises Price Target to $82",ANALYST_RATING
+388,2017-07-24,Ahead Of Earnings: Why You Should Be Buying Merck And Selling Bristol-Myers,NONE
+391,2015-05-01,Filing from BofA Shows Registration for $109.9B Mixed Securities Shelf Offering,MERGER_ACQUISITION
+392,2018-08-22,Target Corp. shares are trading 5.86% higher to $88.15 after reporting strong quarterly earnings and raising full year guidance.,QUARTERLY_RESULTS
+409,2016-04-21,Jefferies Downgrades ConocoPhillips to Underperform,ANALYST_RATING
+416,2019-07-09,"JP Morgan Maintains Overweight on ConocoPhillips, Lowers Price Target to $80",ANALYST_RATING
+423,2019-06-18,"BMO Capital Upgrades Bank of America to Outperform, Announces $37 Price Target",ANALYST_RATING
+426,2019-08-29,Raymond James Downgrades Bank of America to Market Perform,ANALYST_RATING
+429,2015-09-23,Bank Of America Prepares For Bitcoin Revolution,MERGER_ACQUISITION
+431,2018-04-06,Incyte and Merck Says Phase 3 ECHO-301/KEYNOTE-252 Study Did Not Meet The Primary Endpoint Of Improving Progression-Free Survival,NONE
+444,2017-02-16,Hearing ConocoPhillips is Seeking Buyers for Canadian Conventional Nat-Gas Assets,MERGER_ACQUISITION
+447,2020-05-19,Nvidia Investors Accuse Chipmaker Of Misrepresenting $1B In Crypto Revenue In Lawsuit,LEGAL
+455,2015-02-17,"13F from Chanos' Kynikos Shows Liquidated Positions in ConocoPhilips, EOG Resources",NONE
+458,2019-03-22,"US Big Bank Stocks Sharply Lower Amid Yield-Curve Inversion: BofA, Citi Down 5%, Morgan Stanley Down 4%, Wells Fargo, Goldman, JP Morgan Down 3%",ANALYST_RATING
+462,2017-09-21,What A Possible AMD-Tesla Deal Means For Nvidia,MERGER_ACQUISITION
+471,2019-11-20,"Benzinga Pro's Top 5 Stocks To Watch For Wed., Nov. 20, 2019: TSLA, PDD, CRM, TGT, CGC",NONE
+472,2016-02-10,BofA Executive Says Loan Demand Reasonably Solid; Says Energy Weakness Supply-Driven Not Demand-Driven -Reuters,NONE
+473,2012-12-07,Conocophillips Says 2013 Capital Budget is $15.8B,NONE
+478,2018-02-15,Vetr Crowd Downgrades Nvidia To Hold,ANALYST_RATING
+479,2017-10-19,"Pre-Market Imbalance Update: BofA 374K Shares To Sell, GE 131K To Sell, ExxonMobil 90K To Sell, Square 63K To Sell, Pfizer 62K To Sell, JP Morgan 62K To Sell, IBM 60K To Sell, Twitter 54K To Sell, Citi 52K To Sell",NONE
+480,2018-10-18,Merck Says 'Pivotal Phase 3 KEYNOTE-426 Trial Met Both Primary Endpoints; Data to be Filed with Global Regulatory Authorities',NONE
+483,2018-06-07,"Cowen Late Wednesday Terminated Coverage On Retail Stocks: BIG, COST, DDS, JCP, JWN, KORS, KSS, M, ROST, SHLD, SIG, TGT, TIF, TJX, TPR, WMT",NONE
+484,2018-10-16,"Citigroup Maintains Buy on Merck & Co, Raises Price Target to $79",ANALYST_RATING
+485,2016-12-06,ConocoPhillips Volume Spike,NONE
+486,2014-05-06,Merck Says Global Cancer Sales Could Reach $120B by 2020,NONE
+488,2014-06-06,Oppenheimer Raises Price Target For ConocoPhillips,ANALYST_RATING
+489,2013-05-23,Merck Issues Update on Phase III Trial for Preladenant,NONE
+491,2018-11-15,NVIDIA Corporation Q3 EPS $1.84 Beats $1.71 Estimate,QUARTERLY_RESULTS
+493,2016-11-17,CEO Brian Moynihan Sells $580K Worth Of Bank of America Stock,NONE
+497,2016-07-17,"Big Banks In The Earnings Spotlight: Bank Of America, Goldman Sachs, Morgan Stanley",NONE
+509,2017-06-16,Bank of America Upgraded To 3.5 Stars By Vetr,ANALYST_RATING
+510,2019-04-09,PreMarket Prep Opening NYSE Imbalance Update: GE 652k Shares To Sell; ExxonMobil 66k Shares To Sell; BofA 123 To Sell; Citi 52k To Sell; P&G 40k sell; J&J 41k To sell; Pfizer 96k To Sell,NONE
+513,2017-05-23,"Companies Holding Annual Meetings Today Include Waste Connections, Eastman Kodak, Alarm.com, Amyris, Achillion Pharma, GNC, Amazon, Nokia, Merck, Nvidia, Pinnacle Foods, Wendy's, & Xerox",NONE
+526,2018-05-30,NVIDIA Introduces First Unified Computing Platform for Both AI and High Performance Computing,NONE
+529,2020-04-29,"The Daily Biotech Pulse: Inovio's MERS Vaccine Data, Fast Track Designation For Erytech, FDA Approves Higher Dose Of Merck's Keytruda",MERGER_ACQUISITION
+530,2017-03-23,Pete Najarian And Guy Adami Share Their Thoughts On Nvidia And Alphabet,NONE
+531,2016-11-21,Option Alert: COP Dec16 48.0 Calls: 3050 @ ASK $0.95: 3280 traded vs 1116 OI: Earnings 2/2 Before Open (est) $46.38 Ref,NONE
+543,2010-12-14,ConocoPhillips Focuses on Shale Gas,NONE
+554,2018-10-05,REMINDER: Merck Has FDA PDUFA Date Tomorrow October 6th For GARDASIL sBLA,NONE
+555,2015-02-03,"Merck's Insomnia Medicine BELSOMRA® (suvorexant) C-IV, the First and Only Orexin Receptor Antagonist, Now Available in the United States",QUARTERLY_RESULTS
+556,2014-05-06,Merck Announces Sale of Consumer Care Business to Bayer for $14.2B,MERGER_ACQUISITION
+564,2018-03-23,New York Attorney General Reports $42M Settlement With BofA Related To Fradulent Masking Scheme In Bank's Electronic Trading Unit,LEGAL
+565,2014-10-30,From Conference Call: Conoco CEO Says May Slow Exploration Spending Amid Lower Price; Drilling Cost To Come Down With Oil Price,ANALYST_RATING
+571,2018-01-11,"Najarian Brothers See Unusual Options Activity In Kinder Morgan, UPS, And Bank Of America",NONE
+575,2013-01-02,"Citigroup Reiterates Buy Rating, $67 PT on ConocoPhillips",ANALYST_RATING
+576,2020-01-03,"BMO Capital Downgrades Bank of America to Market Perform, Announces $37 Price Target",ANALYST_RATING
+581,2016-11-09,Technical Alert: Merck Reaches $65 And Retreats,NONE
+582,2019-02-15,ConocoPhillips Reports Recommendation To Reject Below-Market Mini-Tender Offer By Baker Mills At $55/Share,MERGER_ACQUISITION
+590,2020-03-24,Nvidia Analyst Says Pandemic Creates More Data Center Demand,NONE
+597,2013-08-01,UPDATE: ConocoPhillips Posts Drop In Q2 Earnings,QUARTERLY_RESULTS
+603,2012-03-06,"UBS Maintains ConocoPhillips at Sell, Raises PT from $60 to $64",ANALYST_RATING
+607,2015-01-13,JP Morgan Initiates ConocoPhillips With Underweight,NONE
+608,2019-05-03,Bernstein Downgrades Target Corporation Common Stock to Market Perform,ANALYST_RATING
+612,2019-05-20,"Morgan Stanley Upgrades Target Corporation Common Stock to Equal-Weight, Announces $67 Price Target",ANALYST_RATING
+614,2017-10-09,"Analysts More Positive On Nvidia, AMD Following Processor Conference",NONE
+622,2010-08-05,"Mad Money Lightning Round: Cramer Thinks That Citigroup (C) Is A Buy (C, Q, ATPG, CVX, COP, NLY, PNG, PG)",NONE
+623,2019-07-03,"Mizuho Initiates Coverage On Merck & Co with Buy Rating, Announces $97 Price Target",ANALYST_RATING
+624,2018-05-08,OncoSec Announces Clinical Collaboration with Merck to Evaluate Combination of ImmunoPulse IL-12 and KEYTRUDA for Triple Negative Breast Cancer,NONE
+626,2014-09-17,Western Refining to Acquire ConocoPhillips 25K BPD Wingate Plant; Terms Not Disclosed,MERGER_ACQUISITION
+628,2018-11-13,Merck Reports Commencement Of Rolling Submission Of Licensure Application For V920 To FDA,MERGER_ACQUISITION
+629,2011-08-30,Merck Millipore Strengthens Bioscience Business by acquiring Amnis Corporation,MERGER_ACQUISITION
+632,2013-03-27,"Bloombergin Reporting ConocoPhillips Spokesperson Says Co. Temporarily Suspending Drilling New Wells in San Juan Basin, Says Will Watch Gas Prices and Drill Again as Soon as Possible",NONE
+633,2018-09-21,More Bank of America Executives May Leave Co,NONE
+639,2012-08-24,"Bank of America Downgrades Merck & from Buy to Neutral, Announces PO of $45",ANALYST_RATING
+640,2016-01-14,"Barclays Downgrades NVIDIA to Underweight, Raises PT to $25.00",ANALYST_RATING
+645,2019-05-23,"Citigroup Maintains Neutral on Target Corporation Common Stock, Raises Price Target to $80",ANALYST_RATING
+646,2017-08-14,"Pre-Market Imbalance Update: BofA 257K Shares To Buy, Alibaba 118K To Buy, ConocoPhillips 76K To Buy, Coca-Cola 40K To Sell",NONE
+649,2018-09-13,NVIDIA Launches AI Data Center Platform,NONE
+651,2019-04-05,"Bank Of America Highlights Efforts To Modernize, Accelerate Expansion For Financial Centers: 90 New Financial Centers in 2019, 350 by 2021, Will Add 5,500 Financial Center Jobs, 500 Refurbished Financial Centers in 2019",NONE
+660,2011-02-03,"US Stock Futures Mixed As Investors Await Earnings Reports, Economic Data; Merck Earnings In Focus",QUARTERLY_RESULTS
+663,2019-01-29,"UPDATE: UBS Upgrades NVIDIA As Firm Notes 'Important Q's remain unanswered, but we believe the ~20% miss to FQ4:19 (Jan '19) revenue and -15% stock move finally sets the stage for a new positive revision cycle starting this summer'",NONE
+670,2018-11-15,NVIDIA 10-Q Discusses Crypto Mining Impact On Q3 Earnings,NONE
+673,2018-05-08,"Amgen, Halliburton, Nvidia, Gold: 'Fast Money' Picks For May 8",NONE
+676,2016-10-25,"Merck Q3 EPS $1.07 vs $0.99 est, Revenue $10.54B vs $10.18B est",QUARTERLY_RESULTS
+682,2017-07-19,"Alibaba, AT&T, Bank Of America, Twitter: Fast Money Picks For July 19",NONE
+690,2011-10-06,Merck Announces Retirement of Chairman and Former CEO Richard T. Clark,NONE
+696,2014-12-05,Bank Of America Analysts Explain How To Profit From A Shift To Efficient Energy,NONE
+698,2019-01-31,ConocoPhillips shares are trading higher after the company reported Q4 EPS of $1.13 versus the consensus $0.97 estimate.,QUARTERLY_RESULTS
+700,2017-10-30,"Pre-Market Imbalance Update: GE 526K To Sell, Alibaba 221K To Buy, GM 183K To Sell, Square 169K To Buy, BofA 136K To Sell, Twitter 116K To Sell, AT&T 108K To Buy, Pfizer 106K To Sell, Coca-Cola 59K To Sell, Verizon 51K To Sell, Mastercard 38K To Buy",ANALYST_RATING
+704,2019-08-28,"Target Corp Executive Officer Mark J. Tritton Reports Open Market Sale Of 15,000 Common Shares On Aug 26 At $105/Share",NONE
+709,2010-05-10,Citi Gives Thoughts On MRK’s 2010 Annual Briefing And Its $45.00 Price Target,ANALYST_RATING
+713,2019-04-29,"Barclays Upgrades Target Corporation Common Stock to Overweight, Raises Price Target to $115",ANALYST_RATING
+714,2019-11-12,"UPDATE: Cascend Maintains Buy On NVIDIA, Raises Target To $240 'on continued hyperscale AI development and fewer GPU price cuts (benefiting margins)'",ANALYST_RATING
+716,2019-11-12,"UPDATE: UBS On Target Notes 'On the holiday front, we think TGT is planning for a similar degree of promotional intensity as it did last year'",MERGER_ACQUISITION
+725,2012-08-08,AMD's Workstation Graphics Line Could Challenge Nvidia,NONE
+737,2016-12-28,Option Alert: Nvidia Dec 30th 120 Calls: 2540 @ ASK $0.20: 6976 traded vs 2145 OI: Earnings 2/15 After Close (est) $111.74 Ref,NONE
+749,2017-07-31,NVIDIA Shares Down 1% After Hours As Traders Circulate After-Hours Publication Of Seeking Alpha Article 'Nvidia: A Short Watch Is On',NONE
+760,2010-01-13,"Benzinga’s Top Upgrades (BIDU, MRK, NTAP, UPS, AAWW)",NONE
+761,2015-12-24,"Shares Of Nvidia Slightly Higher Following Report Of Shortages, Higher Pricing",NONE
+769,2019-05-21,NVIDIA Has Filed With China Regulator SAMR For Approval For Mellanox Deal,MERGER_ACQUISITION
+780,2012-08-13,"Societe Generale Upgrades ConocoPhillips from Hold to Buy, Announces PT of $65",ANALYST_RATING
+784,2015-01-28,#Premarket Prep Technical Update - Bank Of America Lower,NONE
+789,2019-05-09,"Red Hat Reports Expansion Of Alliance With NVIDIA To Accelerate, Scale AI/Machine Learning Workloads Across Hybrid Clouds, No Terms Disclosed",MERGER_ACQUISITION
+790,2017-11-09,Nvidia Raises Dividend From $0.14 To $0.15,SHAREHOLDER_RETURN
+791,2015-05-07,"NVIDIA Says Auto, Gaming, Hi-Pewrformance Computing Remains Health, Sees Very Soft Market For PC OEMS, Gaming Business Growing YoY In Q2",NONE
+792,2018-10-15,"Bank of America Q3 EPS $0.66 Beats $0.63 Estimate, Sales $22.8B Miss $22.89B Estimate",QUARTERLY_RESULTS
+793,2019-10-16,Bank Of America Trades Higher On Q3 Earnings Beat,QUARTERLY_RESULTS
+794,2018-01-04,"Najarian Brothers See Unusual Options Activity In SPY, DowDuPont, And Bank of America",NONE
+795,2019-03-04,"Morgan Stanley Maintains Overweight on ConocoPhillips, Raises Price Target to $78",ANALYST_RATING
+796,2009-10-29,"Oil Companies’ Profits Drop Due To Lower Fuel Use (XOM, RDS.A, COP, E, APA, BP, CVX)",NONE
+797,2020-02-03,Q4 Earnings Preview: ConocoPhillips,NONE
+798,2015-05-28,Merck Announces Has Submitted NDA for Grazoprevir/Elbasvir in US,NONE
+799,2017-03-08,REMINDER: Merck's PDUFA Date For Keytruda In Microsatellite Instability-High Cancer Today,NONE
+800,2014-08-05,#Premarket Prep Technical Update - Merck Trading Sharply Lower,NONE

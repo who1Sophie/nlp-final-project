@@ -47,12 +47,12 @@ The research question is the interesting part: **does the system still work on c
 | --- | --- | --- | --- |
 | 1 | Collect headlines and split them **by company** into train, dev and test | Teammate (Uurdmandakh) | Done |
 | 2 | Humans label every headline with the 8 event types or NONE | Teammates (per the proposal) | Done, labels frozen |
-| 3 | Get extra labeled headlines from outside datasets (SentiFM and EDT) and convert them to our 8 labels | Not clear yet who does this | **Not received** |
+| 3 | Get extra labeled headlines from outside datasets (SentiFM and EDT) and convert them to our 8 labels | Teammate | Done: `data/external_train.csv` + `data/label_mapping.csv` |
 | 4 | Mask company names and turn headlines into numbers | You (code written with Claude) | Done |
 | 5 | Build baselines (simple yardsticks) | You (code written with Claude) | Done |
 | 6 | Train the main classifier, choose settings on dev | You (code written with Claude) | Done for experiment (a) |
-| 7 | Run the three experiments (a), (b), (c) and send prediction files | You | (a) done, (b) and (c) wait on step 3 |
-| 8 | Score the predictions and record them in `results_dev.md` | Teammate | Waiting on your files |
+| 7 | Run the three experiments (a), (b), (c) and send prediction files | You | All three run; files in `results/`. (b) and (c) still to send |
+| 8 | Score the predictions and record them in `results_dev.md` | Teammate | Waiting on your (b) and (c) files |
 | 9 | Optional stronger model: a transformer (BERT-style) | You | Not started |
 | 10 | Error analysis: look at what the models get wrong | Teammate (Syed, per the proposal) | Later |
 | 11 | Run the test set once, together; write the paper | Whole team | Later |
@@ -74,7 +74,7 @@ The 8 event types: `PRODUCT_LAUNCH`, `QUARTERLY_RESULTS`, `LEGAL`, `EXECUTIVE_CH
 | `train.csv` | The model learns from it | Yes: 500 headlines, 10 companies (50 each) |
 | `dev.csv` | Compare models, choose settings | Yes: 200 headlines, 5 other companies (BAC, COP, MRK, NVDA, TGT) |
 | `test.csv` | Final exam, run once | Held by teammate, not seen by us |
-| External data (SentiFM/EDT, converted to our 8 labels) | Extra training examples, to see if outside data helps | **No, not yet** |
+| External data (SentiFM/EDT, converted to our 8 labels) | Extra training examples, to see if outside data helps | Yes: `external_train.csv`, 1,400 rows (see below) |
 
 The train and dev companies do not overlap, and no headline appears in both files. That is correct and is what lets us measure performance on unseen companies.
 
@@ -94,6 +94,15 @@ The train and dev companies do not overlap, and no headline appears in both file
 
 **Why this matters:** some labels are very rare. A model cannot learn what an EXECUTIVE_CHANGE headline looks like from a single example, and in dev a single right or wrong guess changes that label's score from 0 to 1. This is why macro-F1 will jump around, and it is the most important thing to discuss in the report.
 
+### The external data (`data/external_train.csv`)
+
+- **1,400 rows:** 1,022 from SentiFM (sentences from FT articles) and 378 from EDT (press-release titles, chosen because they look most like our headlines).
+- **Same layout as our prediction files:** `id,date,sentence,labels,source`.
+- **Only 4 of our 8 labels are covered:** SHAREHOLDER_RETURN 549, MERGER_ACQUISITION 315, ANALYST_RATING 281, QUARTERLY_RESULTS 267. LEGAL, PRODUCT_LAUNCH, EXECUTIVE_CHANGE and OPERATIONS have no external examples.
+- **Only rows with an event are included.** The "no event" sentences were dropped, because those datasets have no LEGAL, PRODUCT_LAUNCH, EXECUTIVE_CHANGE or OPERATIONS type. A lawsuit sentence there would count as "no event", which would teach our model the wrong thing. As a result, a model trained on external data alone almost never predicts NONE.
+- **Company names are replaced with COMPANY** wherever possible.
+- **`data/label_mapping.csv`** lists which source types became which of our labels, and which were dropped and why. For example, SentiFM "Profit" was dropped because many of those sentences are forecasts, not reported results. EDT "Dividend Cut" was counted as SHAREHOLDER_RETURN.
+
 ## 5. Code and models: what they are and what they do
 
 All code is in a folder called `event_detection`. It is plain Python.
@@ -106,7 +115,6 @@ All code is in a folder called `event_detection`. It is plain Python.
 | `score.py` | Computes precision, recall, F1 for each label, plus macro-F1 and micro-F1 |
 | `tune.py` | Tries 30 model settings and shows which scores best on dev |
 | `run_experiment.py` | Runs one of the three experiments and writes `pred_<setting>_dev.csv` |
-| `run_dev.py` | An older script that ran the first checks on the 100-row dev file |
 
 ### The three levels of model ("tiers" in your proposal)
 
@@ -127,15 +135,32 @@ All use the same model and settings. Only the training data changes.
 
 | Setting | Trained on | Needs the external data? | Status |
 | --- | --- | --- | --- |
-| (a) ours | `train.csv` only | No | Done |
-| (b) external | the converted SentiFM/EDT data only | Yes | Waiting |
-| (c) ours plus external | `train.csv` + the external data | Yes | Waiting |
+| (a) ours | `train.csv` only | No | Done: `results/pred_ours_dev.csv` |
+| (b) external | the converted SentiFM/EDT data only | Yes | Done: `results/pred_external_dev.csv` |
+| (c) ours plus external | `train.csv` + the external data | Yes | Done: `results/pred_ours_plus_external_dev.csv` |
+
+The main comparison is **(a) vs. (c)**. Setting (b) is expected to do badly, because it never saw a "no event" example.
+
+### How to run them (VS Code)
+
+Open the `event_detection` folder in VS Code, open the terminal (View → Terminal), and run:
+
+```bash
+python3 run_experiment.py --setting ours --train data/train.csv --dev data/dev.csv
+python3 run_experiment.py --setting external --external data/external_train.csv --train data/train.csv --dev data/dev.csv
+python3 run_experiment.py --setting ours_plus_external --external data/external_train.csv --train data/train.csv --dev data/dev.csv
+mv pred_*_dev.csv results/
+```
+
+Each command prints the score table and saves `pred_<setting>_dev.csv` in the folder you ran it from. The last line moves the files into `results/`. All three use the frozen setting (logreg, C=0.1, both); only the training data changes.
 
 The question being answered: **does adding outside data help on companies the model has never seen?**
 
 For each setting you send a file named `pred_<setting>_dev.csv` with four columns (`id`, `date`, `sentence`, `labels`) and one row for each of the 200 dev ids. Labels are separated by semicolons, and NONE means no event. Your teammate scores them and adds them to `results_dev.md`. You also send her `score.py` so she can check that you get the same numbers.
 
-## 7. Results so far (dev set, experiment (a))
+## 7. Results so far (dev set)
+
+### Experiment (a) and the baselines
 
 | Method | Macro-F1 | Micro-F1 |
 | --- | --- | --- |
@@ -152,6 +177,36 @@ How to read this:
 - WordNet synonyms made the keyword rules worse. Words like "order" and "contract" pull in unrelated headlines. This is a useful finding for the paper.
 - The keyword rules were written after looking at the first 100 dev headlines, so their score on that part was optimistic. The new 100 dev rows are a fairer test, and the score dropped there.
 - Treat all of these numbers as rough. With rare labels, one headline can move a score a lot.
+
+### Experiments (a), (b), (c): does external data help?
+
+| Setting | Macro-F1 | Micro-F1 | Headlines predicted NONE (out of 200; true NONE = 118) |
+| --- | --- | --- | --- |
+| (a) ours | 0.474 | 0.753 | 137 |
+| (b) external | 0.186 | 0.335 | 42 |
+| (c) ours + external | 0.481 | 0.690 | 115 |
+
+F1 per label:
+
+| Label | Dev support | (a) ours | (b) external | (c) ours + external |
+| --- | --- | --- | --- | --- |
+| PRODUCT_LAUNCH | 2 | 0.000 | 0.000 | 0.000 |
+| QUARTERLY_RESULTS | 20 | 0.762 | 0.091 | 0.737 |
+| LEGAL | 3 | 0.800 | 0.000 | 1.000 |
+| EXECUTIVE_CHANGE | 1 | 0.000 | 0.000 | 0.000 |
+| MERGER_ACQUISITION | 8 | 0.667 | 0.122 | 0.400 |
+| ANALYST_RATING | 36 | 0.899 | 0.744 | 0.853 |
+| SHAREHOLDER_RETURN | 4 | 0.667 | 0.533 | 0.857 |
+| OPERATIONS | 9 | 0.000 | 0.000 | 0.000 |
+
+How to read this:
+
+- **(a) vs. (c), the main comparison:** macro-F1 went up by only 0.007, which is within noise on this dev set. Micro-F1 went down by 0.063. The fair summary: **adding external data gave no clear gain on macro-F1 and a loss on micro-F1.**
+- **What got better:** SHAREHOLDER_RETURN (0.667 → 0.857; recall rose from 2 of 4 to 3 of 4), the label with the most external examples. LEGAL (0.800 → 1.000) is a single extra correct headline out of 3, so it is mostly noise; there is no external LEGAL data.
+- **What got worse:** MERGER_ACQUISITION dropped from 0.667 to 0.400, because precision fell from 1.00 to 0.27. ANALYST_RATING and QUARTERLY_RESULTS dropped slightly. The external data has no "no event" rows, so it pushes the model to tag more headlines as events (115 predicted NONE instead of 137).
+- **(b) on its own:** as expected, it rarely predicts NONE (42 of 200, against 118 true NONE). MERGER_ACQUISITION fires on many headlines (precision 0.065). ANALYST_RATING transfers fairly well (0.744), probably because analyst language is similar everywhere.
+- **The four labels with no external data** (PRODUCT_LAUNCH, EXECUTIVE_CHANGE, OPERATIONS, and LEGAL) gain nothing real, so the external data cannot fix our weakest labels.
+- **A possible reason M&A got worse:** FT sentences and press-release titles are written differently from our headlines (domain shift). Error analysis on the new false M&A predictions would show whether this is true. This is a good point for the paper.
 
 ## 8. Who did what
 
@@ -174,26 +229,28 @@ The proposal also names Syed for annotation and error analysis.
 - Added company-name masking and made sure it does not break the phrase "price target" for the retailer Target.
 - Checked the new files for overlaps between train and dev (there are none).
 - Tuned the model on dev, ran experiment (a), and produced `pred_ours_dev.csv`.
+- Ran experiments (b) and (c) with the same frozen setting on the external data, and produced `pred_external_dev.csv` and `pred_ours_plus_external_dev.csv`.
 - Drafted the honest answer to your teammate's quick check about whether we trained on dev.
 
 ### What only you can do
 
 - Decide and send things to your teammate; confirm which macro-F1 version you both report.
-- Get the external data converted (or find out who is doing it).
 - Run the final experiments, write up what you did, and understand it well enough to present it.
 
 ## 9. What happens next
 
-1. **Send your teammate** `pred_ours_dev.csv` and `score.py`.
-2. **Ask her** who maps SentiFM/EDT to our 8 labels, and when it will be ready.
-3. **Run (b) and (c)** once that file exists. With the data ready it is two commands.
-4. **Decide with the team** how to report macro-F1 (all 8 labels or only labels that appear in the file). Dev has all 8, but test might not.
-5. **Try the transformer** if time allows, and check whether you can use Colab or a school computing cluster.
-6. **Error analysis, then the single test run, then the paper.**
+1. **Send your teammate** `results/pred_external_dev.csv` and `results/pred_ours_plus_external_dev.csv` (and `pred_ours_dev.csv` plus `score.py` if you haven't already). Include the summary from section 7: no clear macro-F1 gain, micro-F1 down.
+2. **Commit the new files** (`data/external_train.csv`, `data/label_mapping.csv`, the two new prediction files, and this guide) so the team has the same versions.
+3. **Decide with the team** how to report macro-F1 (all 8 labels or only labels that appear in the file). Dev has all 8, but test might not.
+4. **Decide which setting goes to the test run:** (a) or (c). Choose it from the dev results and fix it *before* looking at test.
+5. **Error analysis** (Syed, per the proposal). Good starting points: the extra false MERGER_ACQUISITION predictions in (c), and the labels that always score 0 (OPERATIONS, PRODUCT_LAUNCH, EXECUTIVE_CHANGE).
+6. **Try the transformer** if time allows, and check whether you can use Colab or a school computing cluster.
+7. **The single test run with the team, then the paper.**
 
 ## 10. Questions worth asking your team
 
-- Who is converting the external data, and what is the deadline?
+- Which setting, (a) or (c), do we take to the test run?
+- Should we write a short paragraph on why external data did not help (no NONE rows, only 4 labels covered, different writing style)?
 - Are we reporting macro-F1 over all 8 labels?
 - Can the rare labels (EXECUTIVE_CHANGE, PRODUCT_LAUNCH, SHAREHOLDER_RETURN) get more examples before test?
 - What is the deadline for the final report?
@@ -205,8 +262,8 @@ Labeled headlines go in, dev scores guide us, and the test set is used only once
 ```text
  train.csv         External data       dev.csv            test.csv
  500 headlines     SentiFM/EDT,        200 headlines      held by teammate
- model learns      mapped              compare, tune      scored one time only
- here              NOT RECEIVED YET
+ model learns      1,400 rows,         compare, tune      scored one time only
+ here              4 labels only
      |                  |                   |                  :
      v                  v                   v                  :
  +----------------------------------------------------+        :
@@ -244,4 +301,4 @@ Labeled headlines go in, dev scores guide us, and the test set is used only once
  +--------------------------------------------------------------------+
 ```
 
-Read it from the top: the data files, then text preparation, the model (the part you built), predictions on dev, scoring, and last the single test run. Dashed lines (`:`) and `NOT RECEIVED YET` mark what is held back on purpose (test) or not received yet (external data).
+Read it from the top: the data files, then text preparation, the model (the part you built), predictions on dev, scoring, and last the single test run. Dashed lines (`:`) mark what is held back on purpose (the test set).
