@@ -1,6 +1,5 @@
 # NLP Final Project: A Plain-English Guide
 
-
 ## 1. The big picture in one minute
 
 **Natural language processing (NLP)** means teaching a computer to work with human language. Our project is about one narrow task:
@@ -18,44 +17,44 @@ The research question is the interesting part: **does the system still work on c
 
 ## 2. Words you will keep seeing
 
-| Word | Plain meaning |
-| --- | --- |
-| Headline | One line of news text. It is the input to the system. |
-| Label | The correct answer for a headline, written by a human (e.g. LEGAL). |
-| Event type | One of the 8 categories we care about (see section 4). |
-| NONE | Not a label of its own: it means "none of the 8 event types applies". |
-| Multi-label | A headline can have more than one label, e.g. a lawsuit about an acquisition. Rare in our data. |
-| Model | A program that learns patterns from labeled examples, then guesses labels for new headlines. |
-| Training | Showing the model labeled examples so it can learn. |
-| Train set | The headlines the model learns from. |
-| Dev set | Headlines used to check and compare models while we build. We may look at it as often as we like, but never train on it. |
-| Test set | The final exam. Run **once**, at the end. Nobody looks at it before. |
-| Baseline | A simple method used as a yardstick. A fancy model is only impressive if it beats it. |
-| Features | The numbers a model sees instead of raw words (see TF-IDF below). |
-| TF-IDF | A way to turn text into numbers: words that are distinctive for a headline get higher weight, very common words get less. |
-| Masking | Replacing the company's name with the word COMPANY, so the model cannot just memorize "Pfizer headlines are about drugs". |
-| Precision | Of the headlines the model tagged with a label, what fraction were right. |
-| Recall | Of the headlines that really have the label, what fraction the model found. |
-| F1 | One number combining precision and recall (0 = useless, 1 = perfect). |
-| Macro-F1 | Average F1 across the 8 labels, counting every label equally. Rare labels matter as much as common ones. Our main score. |
-| Micro-F1 | F1 computed over all predictions pooled together. Dominated by common labels. |
-| Support | How many real examples of a label exist in a file. |
+| Word        | Plain meaning                                                                                                             |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Headline    | One line of news text. It is the input to the system.                                                                     |
+| Label       | The correct answer for a headline, written by a human (e.g. LEGAL).                                                       |
+| Event type  | One of the 8 categories we care about (see section 4).                                                                    |
+| NONE        | Not a label of its own: it means "none of the 8 event types applies".                                                     |
+| Multi-label | A headline can have more than one label, e.g. a lawsuit about an acquisition. Rare in our data.                           |
+| Model       | A program that learns patterns from labeled examples, then guesses labels for new headlines.                              |
+| Training    | Showing the model labeled examples so it can learn.                                                                       |
+| Train set   | The headlines the model learns from.                                                                                      |
+| Dev set     | Headlines used to check and compare models while we build. We may look at it as often as we like, but never train on it.  |
+| Test set    | The final exam. Run **once**, at the end. Nobody looks at it before.                                                |
+| Baseline    | A simple method used as a yardstick. A fancy model is only impressive if it beats it.                                     |
+| Features    | The numbers a model sees instead of raw words (see TF-IDF below).                                                         |
+| TF-IDF      | A way to turn text into numbers: words that are distinctive for a headline get higher weight, very common words get less. |
+| Masking     | Replacing the company's name with the word COMPANY, so the model cannot just memorize "Pfizer headlines are about drugs". |
+| Precision   | Of the headlines the model tagged with a label, what fraction were right.                                                 |
+| Recall      | Of the headlines that really have the label, what fraction the model found.                                               |
+| F1          | One number combining precision and recall (0 = useless, 1 = perfect).                                                     |
+| Macro-F1    | Average F1 across the 8 labels, counting every label equally. Rare labels matter as much as common ones. Our main score.  |
+| Micro-F1    | F1 computed over all predictions pooled together. Dominated by common labels.                                             |
+| Support     | How many real examples of a label exist in a file.                                                                        |
 
 ## 3. The whole project as a pipeline
 
-| Step | What happens | Who | Status |
-| --- | --- | --- | --- |
-| 1 | Collect headlines and split them **by company** into train, dev and test | Teammate (Uurdmandakh) | Done |
-| 2 | Humans label every headline with the 8 event types or NONE | Teammates (per the proposal) | Done, labels frozen |
-| 3 | Get extra labeled headlines from outside datasets (SentiFM and EDT) and convert them to our 8 labels | Teammate | Done: `data/external_train.csv` + `data/label_mapping.csv` |
-| 4 | Mask company names and turn headlines into numbers | You (code written with Claude) | Done |
-| 5 | Build baselines (simple yardsticks) | You (code written with Claude) | Done |
-| 6 | Train the main classifier, choose settings on dev | You (code written with Claude) | Done for experiment (a) |
-| 7 | Run the three experiments (a), (b), (c) and send prediction files | You | All three run; files in `results/`. (b) and (c) still to send |
-| 8 | Score the predictions and record them in `results_dev.md` | Teammate | Waiting on your (b) and (c) files |
-| 9 | Optional stronger model: a transformer (BERT-style) | You | Not started |
-| 10 | Error analysis: look at what the models get wrong | Teammate (Syed, per the proposal) | Later |
-| 11 | Run the test set once, together; write the paper | Whole team | Later |
+| Step | What happens                                                                                         | Who                               | Status                                                          |
+| ---- | ---------------------------------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------- |
+| 1    | Collect headlines and split them **by company** into train, dev and test                       | Teammate (Uurdmandakh)            | Done                                                            |
+| 2    | Humans label every headline with the 8 event types or NONE                                           | Teammates (per the proposal)      | Done, labels frozen                                             |
+| 3    | Get extra labeled headlines from outside datasets (SentiFM and EDT) and convert them to our 8 labels | Teammate                          | Done: `data/external_train.csv` + `data/label_mapping.csv`  |
+| 4    | Mask company names and turn headlines into numbers                                                   | You (code written with Claude)    | Done                                                            |
+| 5    | Build baselines (simple yardsticks)                                                                  | You (code written with Claude)    | Done                                                            |
+| 6    | Train the main classifier, choose settings on dev                                                    | You (code written with Claude)    | Done for experiment (a)                                         |
+| 7    | Run the three experiments (a), (b), (c) and send prediction files                                    | You                               | All three run; files in `results/`. (b) and (c) still to send |
+| 8    | Score the predictions and record them in `results_dev.md`                                          | Teammate                          | Waiting on your (b) and (c) files                               |
+| 9    | Optional stronger model: a transformer (BERT-style) | You | Light version done (sentence embeddings); full fine-tuning not started |
+| 10   | Error analysis: look at what the models get wrong                                                    | Teammate (Syed, per the proposal) | Later                                                           |
+| 11   | Run the test set once, together; write the paper                                                     | Whole team                        | Later                                                           |
 
 A diagram of this flow is at the end of this document.
 
@@ -69,28 +68,28 @@ The 8 event types: `PRODUCT_LAUNCH`, `QUARTERLY_RESULTS`, `LEGAL`, `EXECUTIVE_CH
 
 ### What we need vs what we have
 
-| Data | What it is for | Do we have it? |
-| --- | --- | --- |
-| `train.csv` | The model learns from it | Yes: 500 headlines, 10 companies (50 each) |
-| `dev.csv` | Compare models, choose settings | Yes: 200 headlines, 5 other companies (BAC, COP, MRK, NVDA, TGT) |
-| `test.csv` | Final exam, run once | Held by teammate, not seen by us |
-| External data (SentiFM/EDT, converted to our 8 labels) | Extra training examples, to see if outside data helps | Yes: `external_train.csv`, 1,400 rows (see below) |
+| Data                                                   | What it is for                                        | Do we have it?                                                   |
+| ------------------------------------------------------ | ----------------------------------------------------- | ---------------------------------------------------------------- |
+| `train.csv`                                          | The model learns from it                              | Yes: 500 headlines, 10 companies (50 each)                       |
+| `dev.csv`                                            | Compare models, choose settings                       | Yes: 200 headlines, 5 other companies (BAC, COP, MRK, NVDA, TGT) |
+| `test.csv`                                           | Final exam, run once                                  | Held by teammate, not seen by us                                 |
+| External data (SentiFM/EDT, converted to our 8 labels) | Extra training examples, to see if outside data helps | Yes: `external_train.csv`, 1,400 rows (see below)              |
 
 The train and dev companies do not overlap, and no headline appears in both files. That is correct and is what lets us measure performance on unseen companies.
 
 ### How many examples of each label
 
-| Label | In train | In dev |
-| --- | --- | --- |
-| NONE (no event) | 279 | 118 |
-| QUARTERLY_RESULTS | 67 | 20 |
-| ANALYST_RATING | 64 | 36 |
-| MERGER_ACQUISITION | 27 | 8 |
-| OPERATIONS | 27 | 9 |
-| LEGAL | 24 | 3 |
-| PRODUCT_LAUNCH | 6 | 2 |
-| SHAREHOLDER_RETURN | 5 | 4 |
-| EXECUTIVE_CHANGE | 1 | 1 |
+| Label              | In train | In dev |
+| ------------------ | -------- | ------ |
+| NONE (no event)    | 279      | 118    |
+| QUARTERLY_RESULTS  | 67       | 20     |
+| ANALYST_RATING     | 64       | 36     |
+| MERGER_ACQUISITION | 27       | 8      |
+| OPERATIONS         | 27       | 9      |
+| LEGAL              | 24       | 3      |
+| PRODUCT_LAUNCH     | 6        | 2      |
+| SHAREHOLDER_RETURN | 5        | 4      |
+| EXECUTIVE_CHANGE   | 1        | 1      |
 
 **Why this matters:** some labels are very rare. A model cannot learn what an EXECUTIVE_CHANGE headline looks like from a single example, and in dev a single right or wrong guess changes that label's score from 0 to 1. This is why macro-F1 will jump around, and it is the most important thing to discuss in the report.
 
@@ -107,23 +106,25 @@ The train and dev companies do not overlap, and no headline appears in both file
 
 All code is in a folder called `event_detection`. It is plain Python.
 
-| File | What it does |
-| --- | --- |
-| `data.py` | Reads the CSV files, builds the answer matrix, masks company names, and writes prediction files in the format your teammate asked for |
-| `baselines.py` | Two simple yardsticks (below) |
-| `classifier.py` | The main model (below) |
-| `score.py` | Computes precision, recall, F1 for each label, plus macro-F1 and micro-F1 |
-| `tune.py` | Tries 30 model settings and shows which scores best on dev |
-| `run_experiment.py` | Runs one of the three experiments and writes `pred_<setting>_dev.csv` |
+| File                  | What it does                                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `data.py`           | Reads the CSV files, builds the answer matrix, masks company names, and writes prediction files in the format your teammate asked for |
+| `baselines.py`      | Two simple yardsticks (below)                                                                                                         |
+| `classifier.py`     | The main model (below)                                                                                                                |
+| `score.py`          | Computes precision, recall, F1 for each label, plus macro-F1 and micro-F1                                                             |
+| `embed_classifier.py` | The light tier-3 model: sentence embeddings + logistic regression |
+| `tune.py` | Tries 30 TF-IDF model settings and shows which scores best on dev; `--embed` tries 5 C values for the embedding model |
+| `run_experiment.py` | Runs one of the three experiments and writes `pred_<setting>_dev.csv` (or `pred_<setting>_embed_dev.csv` with `--model embed`) |
 
 ### The three levels of model ("tiers" in your proposal)
 
-| Tier | Model | In plain words | Status |
-| --- | --- | --- | --- |
-| 1 | Most-frequent baseline | Always answers the most common thing in the train set, which is NONE. A model that cannot beat this is useless. | Done |
-| 1 | Keyword rules | If a headline contains words like "dividend" or "lawsuit", give that label. Hand-written, no learning. Optionally add synonyms from WordNet, a dictionary of related words. | Done |
-| 2 | Linear classifier (logistic regression) on TF-IDF | Learns which words and letter patterns go with which label. One small yes/no classifier per label ("one-vs-rest"), so a headline can receive zero, one or several labels. | Done |
-| 3 | Transformer (BERT-style) | A large pretrained language model that is fine-tuned on our headlines. Understands context better, needs a GPU. | Not started |
+| Tier | Model                                             | In plain words                                                                                                                                                              | Status      |
+| ---- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 1    | Most-frequent baseline                            | Always answers the most common thing in the train set, which is NONE. A model that cannot beat this is useless.                                                             | Done        |
+| 1    | Keyword rules                                     | If a headline contains words like "dividend" or "lawsuit", give that label. Hand-written, no learning. Optionally add synonyms from WordNet, a dictionary of related words. | Done        |
+| 2    | Linear classifier (logistic regression) on TF-IDF | Learns which words and letter patterns go with which label. One small yes/no classifier per label ("one-vs-rest"), so a headline can receive zero, one or several labels.   | Done        |
+| 3 (light) | Sentence embeddings + logistic regression | A small pretrained language model (all-MiniLM-L6-v2) turns each headline into 384 numbers that capture its meaning; then the same one-yes/no-per-label logistic regression is trained on them. The language model is not fine-tuned, so it runs on a laptop in about a minute. | Done |
+| 3 (full) | Transformer (BERT-style), fine-tuned | A pretrained language model fine-tuned on our headlines. Understands context better, needs a GPU (e.g. Colab). | Not started |
 
 ### The setting we chose
 
@@ -133,11 +134,11 @@ Logistic regression, regularization strength C=0.1, features from words and lett
 
 All use the same model and settings. Only the training data changes.
 
-| Setting | Trained on | Needs the external data? | Status |
-| --- | --- | --- | --- |
-| (a) ours | `train.csv` only | No | Done: `results/pred_ours_dev.csv` |
-| (b) external | the converted SentiFM/EDT data only | Yes | Done: `results/pred_external_dev.csv` |
-| (c) ours plus external | `train.csv` + the external data | Yes | Done: `results/pred_ours_plus_external_dev.csv` |
+| Setting                | Trained on                          | Needs the external data? | Status                                            |
+| ---------------------- | ----------------------------------- | ------------------------ | ------------------------------------------------- |
+| (a) ours               | `train.csv` only                  | No                       | Done: `results/pred_ours_dev.csv`               |
+| (b) external           | the converted SentiFM/EDT data only | Yes                      | Done: `results/pred_external_dev.csv`           |
+| (c) ours plus external | `train.csv` + the external data   | Yes                      | Done: `results/pred_ours_plus_external_dev.csv` |
 
 The main comparison is **(a) vs. (c)**. Setting (b) is expected to do badly, because it never saw a "no event" example.
 
@@ -162,12 +163,12 @@ For each setting you send a file named `pred_<setting>_dev.csv` with four column
 
 ### Experiment (a) and the baselines
 
-| Method | Macro-F1 | Micro-F1 |
-| --- | --- | --- |
-| Most frequent | 0.000 | 0.000 |
-| Keyword rules | 0.580 | 0.657 |
-| Keyword rules + WordNet | 0.495 | 0.487 |
-| Logistic regression (our choice) | 0.474 | 0.753 |
+| Method                           | Macro-F1 | Micro-F1 |
+| -------------------------------- | -------- | -------- |
+| Most frequent                    | 0.000    | 0.000    |
+| Keyword rules                    | 0.580    | 0.657    |
+| Keyword rules + WordNet          | 0.495    | 0.487    |
+| Logistic regression (our choice) | 0.474    | 0.753    |
 
 How to read this:
 
@@ -180,24 +181,24 @@ How to read this:
 
 ### Experiments (a), (b), (c): does external data help?
 
-| Setting | Macro-F1 | Micro-F1 | Headlines predicted NONE (out of 200; true NONE = 118) |
-| --- | --- | --- | --- |
-| (a) ours | 0.474 | 0.753 | 137 |
-| (b) external | 0.186 | 0.335 | 42 |
-| (c) ours + external | 0.481 | 0.690 | 115 |
+| Setting             | Macro-F1 | Micro-F1 | Headlines predicted NONE (out of 200; true NONE = 118) |
+| ------------------- | -------- | -------- | ------------------------------------------------------ |
+| (a) ours            | 0.474    | 0.753    | 137                                                    |
+| (b) external        | 0.186    | 0.335    | 42                                                     |
+| (c) ours + external | 0.481    | 0.690    | 115                                                    |
 
 F1 per label:
 
-| Label | Dev support | (a) ours | (b) external | (c) ours + external |
-| --- | --- | --- | --- | --- |
-| PRODUCT_LAUNCH | 2 | 0.000 | 0.000 | 0.000 |
-| QUARTERLY_RESULTS | 20 | 0.762 | 0.091 | 0.737 |
-| LEGAL | 3 | 0.800 | 0.000 | 1.000 |
-| EXECUTIVE_CHANGE | 1 | 0.000 | 0.000 | 0.000 |
-| MERGER_ACQUISITION | 8 | 0.667 | 0.122 | 0.400 |
-| ANALYST_RATING | 36 | 0.899 | 0.744 | 0.853 |
-| SHAREHOLDER_RETURN | 4 | 0.667 | 0.533 | 0.857 |
-| OPERATIONS | 9 | 0.000 | 0.000 | 0.000 |
+| Label              | Dev support | (a) ours | (b) external | (c) ours + external |
+| ------------------ | ----------- | -------- | ------------ | ------------------- |
+| PRODUCT_LAUNCH     | 2           | 0.000    | 0.000        | 0.000               |
+| QUARTERLY_RESULTS  | 20          | 0.762    | 0.091        | 0.737               |
+| LEGAL              | 3           | 0.800    | 0.000        | 1.000               |
+| EXECUTIVE_CHANGE   | 1           | 0.000    | 0.000        | 0.000               |
+| MERGER_ACQUISITION | 8           | 0.667    | 0.122        | 0.400               |
+| ANALYST_RATING     | 36          | 0.899    | 0.744        | 0.853               |
+| SHAREHOLDER_RETURN | 4           | 0.667    | 0.533        | 0.857               |
+| OPERATIONS         | 9           | 0.000    | 0.000        | 0.000               |
 
 How to read this:
 
@@ -207,6 +208,32 @@ How to read this:
 - **(b) on its own:** as expected, it rarely predicts NONE (42 of 200, against 118 true NONE). MERGER_ACQUISITION fires on many headlines (precision 0.065). ANALYST_RATING transfers fairly well (0.744), probably because analyst language is similar everywhere.
 - **The four labels with no external data** (PRODUCT_LAUNCH, EXECUTIVE_CHANGE, OPERATIONS, and LEGAL) gain nothing real, so the external data cannot fix our weakest labels.
 - **A possible reason M&A got worse:** FT sentences and press-release titles are written differently from our headlines (domain shift). Error analysis on the new false M&A predictions would show whether this is true. This is a good point for the paper.
+
+### Light tier 3: sentence embeddings (dev)
+
+Chosen the same way as the TF-IDF model: trained on `train.csv` only, C picked by macro-F1 on dev (C=0.3, from 0.1 / 0.3 / 1 / 3 / 10; all five scored 0.54–0.59 macro-F1). Then frozen for all three settings. Files: `results/pred_<setting>_embed_dev.csv`.
+
+| Setting | TF-IDF macro / micro | Embeddings macro / micro |
+| --- | --- | --- |
+| (a) ours | 0.474 / 0.753 | **0.591** / 0.704 |
+| (b) external | 0.186 / 0.335 | 0.262 / 0.427 |
+| (c) ours + external | 0.481 / 0.690 | 0.461 / 0.575 |
+
+How to read this:
+
+- **Embeddings beat TF-IDF on macro-F1 in setting (a)** (0.591 vs 0.474). A bootstrap check (resampling dev 2,000 times) puts the embeddings ahead in 98% of resamples, so this gain is probably real, not luck.
+- **Why:** the embedding model already knows what words mean from pretraining. It now finds rare labels TF-IDF missed: OPERATIONS 0.000 → 0.500, PRODUCT_LAUNCH 0.000 → 0.235, SHAREHOLDER_RETURN 0.667 → 1.000. EXECUTIVE_CHANGE is still 0 (1 training example).
+- **The cost:** it tags more headlines as events (94 predicted NONE vs 137 for TF-IDF; true NONE = 118). Precision drops for MERGER_ACQUISITION (0.31) and PRODUCT_LAUNCH (0.13), so micro-F1 is a little lower (0.704 vs 0.753; embeddings ahead in only 14% of resamples).
+- **External data hurts the embedding model more clearly:** (a) 0.591 → (c) 0.461. Same reason as before: no "no event" rows, so the model over-predicts events.
+- **Caveat:** C was chosen on dev, so dev numbers are slightly optimistic for both models. Only the test run gives a clean number.
+
+To run it:
+
+```bash
+python3 run_experiment.py --model embed --setting ours --train data/train.csv --dev data/dev.csv
+```
+
+For (b) and (c), add `--external data/external_train.csv` and change `--setting`, as in section 6. The first run downloads the small model (about 90 MB).
 
 ## 8. Who did what
 
@@ -230,7 +257,7 @@ The proposal also names Syed for annotation and error analysis.
 - Checked the new files for overlaps between train and dev (there are none).
 - Tuned the model on dev, ran experiment (a), and produced `pred_ours_dev.csv`.
 - Ran experiments (b) and (c) with the same frozen setting on the external data, and produced `pred_external_dev.csv` and `pred_ours_plus_external_dev.csv`.
-- Drafted the honest answer to your teammate's quick check about whether we trained on dev.
+- Built the light tier-3 model (sentence embeddings), tuned C on dev, and ran all three settings (`pred_*_embed_dev.csv`).
 
 ### What only you can do
 
@@ -239,13 +266,11 @@ The proposal also names Syed for annotation and error analysis.
 
 ## 9. What happens next
 
-1. **Send your teammate** `results/pred_external_dev.csv` and `results/pred_ours_plus_external_dev.csv` (and `pred_ours_dev.csv` plus `score.py` if you haven't already). Include the summary from section 7: no clear macro-F1 gain, micro-F1 down.
-2. **Commit the new files** (`data/external_train.csv`, `data/label_mapping.csv`, the two new prediction files, and this guide) so the team has the same versions.
-3. **Decide with the team** how to report macro-F1 (all 8 labels or only labels that appear in the file). Dev has all 8, but test might not.
-4. **Decide which setting goes to the test run:** (a) or (c). Choose it from the dev results and fix it *before* looking at test.
-5. **Error analysis** (Syed, per the proposal). Good starting points: the extra false MERGER_ACQUISITION predictions in (c), and the labels that always score 0 (OPERATIONS, PRODUCT_LAUNCH, EXECUTIVE_CHANGE).
-6. **Try the transformer** if time allows, and check whether you can use Colab or a school computing cluster.
-7. **The single test run with the team, then the paper.**
+1. **Decide with the team** how to report macro-F1 (all 8 labels or only labels that appear in the file). Dev has all 8, but test might not.
+3. **Decide what goes to the test run:** which setting ((a) or (c)) and which model (TF-IDF, embeddings, or both). Choose from the dev results and fix it *before* looking at test. Send your teammate the embedding prediction files (`results/pred_*_embed_dev.csv`) too.
+4. **Error analysis** (Syed, per the proposal). Good starting points: the extra false MERGER_ACQUISITION predictions in (c), and the labels that always score 0 (OPERATIONS, PRODUCT_LAUNCH, EXECUTIVE_CHANGE).
+5. **Full transformer (optional):** the light version is done. Fine-tuning BERT on Colab is extra, only if time allows.
+6. **The single test run with the team, then the paper.**
 
 ## 10. Questions worth asking your team
 
