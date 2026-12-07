@@ -114,6 +114,7 @@ All code is in a folder called `event_detection`. It is plain Python.
 | `score.py` | Computes precision, recall, F1 for each label, plus macro-F1 and micro-F1, with bootstrap 95% ranges. Can be run directly on prediction files (see section 7) |
 | `embed_classifier.py` | The light tier-3 model: sentence embeddings + logistic regression |
 | `error_analysis.py` | Lists every dev headline a model got wrong, by error type and by label, and where two models disagree. Writes CSVs to `results/errors/` |
+| `run_test.py` | **The test run.** Trains all six frozen models (TF-IDF and embeddings × ours / external / ours plus external) and predicts the test file. Run once, with the team |
 | `tune.py` | Tries 30 TF-IDF model settings and shows which scores best on dev; `--embed` tries 5 C values for the embedding model |
 | `run_experiment.py` | Runs one of the three experiments and writes `pred_<setting>_dev.csv` (or `pred_<setting>_embed_dev.csv` with `--model embed`) |
 
@@ -326,7 +327,13 @@ The proposal also names Syed for annotation and error analysis.
 3. **Decide what goes to the test run:** which setting ((a) or (c)) and which model (TF-IDF, embeddings, or both). Choose from the dev results and fix it *before* looking at test. Send your teammate the embedding prediction files (`results/pred_*_embed_dev.csv`) too.
 4. **Error analysis:** first pass done (section 7 and `results/errors/`). Syed can build on it: check the false PRODUCT_LAUNCH, MERGER_ACQUISITION and QUARTERLY_RESULTS headlines, and the 17 errors on headlines the annotator marked unsure.
 5. **Full transformer (optional):** the light version is done. Fine-tuning BERT on Colab is extra, only if time allows.
-6. **The single test run with the team, then the paper.**
+6. **The single test run with the team, then the paper.** Proposed plan: main system = embeddings, setting (a); report all six frozen runs as comparisons. Once the team agrees and `data/test.csv` is available, run once:
+
+   ```bash
+   python3 run_test.py --test data/test.csv --train data/train.csv --external data/external_train.csv
+   ```
+
+   It writes six prediction files to `results/test/` (the main system is `pred_ours_embed_test.csv`) and, if the test file has gold labels, prints scores with 95% ranges. A dry run with dev in place of test reproduced all six dev prediction files exactly, so the script uses the same frozen settings.
 
 ## 10. Questions worth asking your team
 
