@@ -9,8 +9,14 @@ Nothing here is tuned: the settings are exactly the ones fixed on dev
 Writes results/test/pred_<setting>[_embed]_test.csv (id,date,sentence,labels) for all six runs:
   main system:  embeddings, setting ours        -> pred_ours_embed_test.csv
   comparisons:  TF-IDF and embeddings x ours / external / ours_plus_external
+Also writes the two tier-1 baselines (fixed before the test run, nothing learned from test):
+  most frequent (from train)  -> pred_most_frequent_test.csv
+  keyword rules               -> pred_keyword_rules_test.csv
 If the test file contains gold labels, it also prints the scores with bootstrap 95% ranges.
 If it has no labels (teammate scores it), it only writes the prediction files.
+
+  --baselines-only   run just the two baselines (used after the 2026-12-07 model run,
+                     so the six frozen models are not re-run on test)
 """
 import argparse
 import os
@@ -19,6 +25,7 @@ import pandas as pd
 from data import EVENT_LABELS, load_split, masked_texts, write_pred
 from classifier import LinearEventClassifier
 from embed_classifier import EmbedEventClassifier
+from baselines import MostFrequent, KeywordRules
 from score import show, bootstrap
 
 # FROZEN on dev. Must match run_experiment.py. Do not change after seeing test.
@@ -32,6 +39,7 @@ ap.add_argument("--train", required=True)
 ap.add_argument("--external", required=True)
 ap.add_argument("--out", default="results/test")
 ap.add_argument("--suffix", default="test", help="file name suffix (only change for a dry run)")
+ap.add_argument("--baselines-only", action="store_true", help="only run the two baselines")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 
@@ -60,7 +68,29 @@ data = {
 print(f"test file: {a.test} ({len(te)} rows, gold labels: {'yes' if has_gold else 'no'})")
 
 rows = []
-for model in ("embed", "tfidf"):
+
+
+def report(path, model, setting, pred, tag=""):
+    write_pred(path, te, pred)
+    print(f"wrote {path}{tag}")
+    if has_gold:
+        s = show(f"{model} | setting={setting}{tag}", Yte, pred)
+        ci = bootstrap(Yte, pred)
+        rows.append({"model": model, "setting": setting,
+                     "macro_f1": round(s["macro_f1_all8"], 3),
+                     "macro_95%": "%.3f-%.3f" % ci["macro_f1"],
+                     "macro_f1_supported": round(s["macro_f1_supported"], 3),
+                     "micro_f1": round(s["micro_f1"], 3),
+                     "micro_95%": "%.3f-%.3f" % ci["micro_f1"]})
+
+
+# Tier-1 baselines (no tuning; keyword lists were fixed before the test run)
+report(f"{a.out}/pred_most_frequent_{a.suffix}.csv", "most_frequent", "ours",
+       MostFrequent().fit(Xtr, Ytr).predict(Xte))
+report(f"{a.out}/pred_keyword_rules_{a.suffix}.csv", "keyword_rules", "none (hand-written)",
+       KeywordRules().predict(Xte))
+
+for model in ([] if a.baselines_only else ("embed", "tfidf")):
     for setting, (X, Y) in data.items():
         if model == "embed":
             clf, name, sfx = EmbedEventClassifier(EMBED_C), f"embed C={EMBED_C}", "_embed"
@@ -68,22 +98,13 @@ for model in ("embed", "tfidf"):
             clf = LinearEventClassifier(TFIDF_MODEL, TFIDF_C, TFIDF_FEATURES)
             name, sfx = f"{TFIDF_MODEL} C={TFIDF_C} {TFIDF_FEATURES}", ""
         pred = clf.fit(X, Y).predict(Xte)
-        path = f"{a.out}/pred_{setting}{sfx}_{a.suffix}.csv"
-        write_pred(path, te, pred)
         tag = "  <-- MAIN SYSTEM" if (setting, model) == MAIN else ""
-        print(f"wrote {path}{tag}")
-        if has_gold:
-            s = show(f"{name} | setting={setting}{tag}", Yte, pred)
-            ci = bootstrap(Yte, pred)
-            rows.append({"model": model, "setting": setting,
-                         "macro_f1": round(s["macro_f1_all8"], 3),
-                         "macro_95%": "%.3f-%.3f" % ci["macro_f1"],
-                         "macro_f1_supported": round(s["macro_f1_supported"], 3),
-                         "micro_f1": round(s["micro_f1"], 3),
-                         "micro_95%": "%.3f-%.3f" % ci["micro_f1"]})
+        report(f"{a.out}/pred_{setting}{sfx}_{a.suffix}.csv", model, setting, pred, tag)
 
 if rows:
     summary = pd.DataFrame(rows)
     print("\n=== summary with bootstrap 95% ranges ===")
     print(summary.to_string(index=False))
-    summary.to_csv(f"{a.out}/summary_{a.suffix}.csv", index=False)
+    out_csv = f"{a.out}/summary_{'baselines_' if a.baselines_only else ''}{a.suffix}.csv"
+    summary.to_csv(out_csv, index=False)
+    print("wrote", out_csv)

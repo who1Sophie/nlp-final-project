@@ -305,6 +305,13 @@ Command: `python3 run_test.py --test data/test.csv --train data/train.csv --exte
 | TF-IDF | (a) ours | 0.424 (0.284–0.515) | 0.759 (0.657–0.854) |
 | TF-IDF | (b) external | 0.188 (0.119–0.232) | 0.297 (0.194–0.403) |
 | TF-IDF | (c) ours + external | 0.409 (0.294–0.492) | 0.689 (0.560–0.804) |
+| Baseline | Most frequent | 0.000 | 0.000 |
+| Baseline | Keyword rules | 0.611 (0.374–0.699) | 0.667 (0.574–0.750) |
+| Humans | One annotator vs. adjudicated labels | 0.922 | |
+
+The baselines were added afterwards with `python3 run_test.py --baselines-only ...` (the six models were not re-run). The keyword lists were fixed before the test run.
+
+**Human ceiling:** Syed and Uurdmandakh double-labeled all 100 test and 50 train headlines: 131 of 150 identical, Cohen's κ 0.785 (0.835 on test), all 19 disagreements adjudicated. One annotator scored against the adjudicated labels reaches macro-F1 0.922, so the main system (0.604) is about two thirds of the way to human performance.
 
 F1 per label, setting (a):
 
@@ -326,11 +333,13 @@ Paired comparisons on test (same resampled headlines for both):
 | Embeddings (a) vs TF-IDF (a) | +0.046 to +0.327; embeddings better in 99% | −0.016 to +0.175; embeddings better in 95% |
 | Embeddings (c) vs (a) | −0.170 to +0.047; (c) better in 31% | −0.228 to −0.075; (c) better in 0% |
 | TF-IDF (c) vs (a) | −0.140 to +0.117; (c) better in 48% | −0.160 to +0.020; (c) better in 6% |
+| Embeddings (a) vs keyword rules | −0.084 to +0.192; embeddings better in 68% | +0.079 to +0.265; embeddings better in 100% |
 
 How to read this:
 
 - **The main system held up on unseen companies:** macro-F1 0.604 on test vs 0.591 on dev. The dev-based choice carried over.
 - **Embeddings beat TF-IDF on test on both scores.** On dev, embeddings only won on macro-F1; on test they also win on micro-F1 (0.837 vs 0.759). Embeddings predicted NONE for 55 headlines, the same as the true number (55); TF-IDF predicted 69 and again missed events (e.g. OPERATIONS recall 0.33).
+- **Keyword rules tie with embeddings on macro-F1 (0.611 vs 0.604); embeddings win clearly on micro-F1 (0.837 vs 0.667).** The rules catch the rare labels (PRODUCT_LAUNCH, EXECUTIVE_CHANGE) the models barely saw in training, but over-tag on common ones. The paper should say this openly.
 - **External data did not help, confirming dev.** Macro-F1 is unchanged within noise, and micro-F1 drops (clearly so for embeddings). Same explanation: the external data has no "no event" examples, so the model over-predicts events.
 - **Caveats:** only 100 headlines; PRODUCT_LAUNCH and EXECUTIVE_CHANGE have 1 test example each, so each counts for 1/8 of macro-F1 on a single headline. EXECUTIVE_CHANGE scored 0 for every model on both dev and test (1 training example). Report the ranges, not just the point scores.
 
