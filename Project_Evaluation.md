@@ -15,8 +15,8 @@ Written after the single test run (2026-12-07). Numbers come from section 7b of 
 
 ### Label quality is measured, and there is a human ceiling
 
-- Syed and Uurdmandakh double-labeled **all 100 test headlines and 50 train headlines**: 131 of 150 identical, Cohen's κ = **0.785** overall (**0.835** on test). All 19 disagreements were adjudicated.
-- Scoring one annotator against the adjudicated labels gives a **human upper bound of macro-F1 0.922**.
+- Syed and Uurdmandakh double-labeled **all 100 test headlines and 50 train headlines**: 131 of 150 identical, Cohen's κ = **0.785** overall (**0.835** on test). All 19 disagreements were adjudicated. Syed's labels were drafted with an LLM (Claude) using the same guidelines and then reviewed by him, so this is agreement between one manual and one LLM-assisted annotation. The paper says so in the Data section.
+- Scoring each annotator against the adjudicated labels and averaging the two gives a **human upper bound of macro-F1 0.922**.
 - Our main system (0.604) is therefore about **two thirds of the way to human performance** (0.604 / 0.922 ≈ 0.66). This tells the reader how hard the task is and how much room is left, which a baseline alone cannot.
 
 ### The results are reasonable, and they held up

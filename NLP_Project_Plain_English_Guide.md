@@ -311,7 +311,7 @@ Command: `python3 run_test.py --test data/test.csv --train data/train.csv --exte
 
 The baselines were added afterwards with `python3 run_test.py --baselines-only ...` (the six models were not re-run). The keyword lists were fixed before the test run.
 
-**Human ceiling:** Syed and Uurdmandakh double-labeled all 100 test and 50 train headlines: 131 of 150 identical, Cohen's κ 0.785 (0.835 on test), all 19 disagreements adjudicated. One annotator scored against the adjudicated labels reaches macro-F1 0.922, so the main system (0.604) is about two thirds of the way to human performance.
+**Human ceiling:** Syed and Uurdmandakh double-labeled all 100 test and 50 train headlines: 131 of 150 identical, Cohen's κ 0.785 (0.835 on test), all 19 disagreements adjudicated (Syed's labels were LLM-drafted, then reviewed by him). Scoring each annotator against the adjudicated labels and averaging gives macro-F1 0.922, so the main system (0.604) is about two thirds of the way to human performance.
 
 F1 per label, setting (a):
 
