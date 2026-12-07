@@ -54,7 +54,7 @@ The research question is the interesting part: **does the system still work on c
 | 8    | Score the predictions and record them in `results_dev.md`                                          | Teammate                          | Waiting on your (b) and (c) files                               |
 | 9    | Optional stronger model: a transformer (BERT-style) | You | Light version done (sentence embeddings); full fine-tuning not started |
 | 10   | Error analysis: look at what the models get wrong                                                    | Teammate (Syed, per the proposal) | Later                                                           |
-| 11   | Run the test set once, together; write the paper                                                     | Whole team                        | Later                                                           |
+| 11   | Run the test set once, together; write the paper | Whole team | Test run done (2026-12-07); paper next |
 
 A diagram of this flow is at the end of this document.
 
@@ -72,7 +72,7 @@ The 8 event types: `PRODUCT_LAUNCH`, `QUARTERLY_RESULTS`, `LEGAL`, `EXECUTIVE_CH
 | ------------------------------------------------------ | ----------------------------------------------------- | ---------------------------------------------------------------- |
 | `train.csv`                                          | The model learns from it                              | Yes: 500 headlines, 10 companies (50 each)                       |
 | `dev.csv`                                            | Compare models, choose settings                       | Yes: 200 headlines, 5 other companies (BAC, COP, MRK, NVDA, TGT) |
-| `test.csv`                                           | Final exam, run once                                  | Held by teammate, not seen by us                                 |
+| `test.csv` | Final exam, run once | Yes: `data/test.csv`, 100 headlines, 5 unseen companies (BP, Intel, Morgan Stanley, Starbucks, UnitedHealth Group). Used once on 2026-12-07 |
 | External data (SentiFM/EDT, converted to our 8 labels) | Extra training examples, to see if outside data helps | Yes: `external_train.csv`, 1,400 rows (see below)              |
 
 The train and dev companies do not overlap, and no headline appears in both files. That is correct and is what lets us measure performance on unseen companies.
@@ -291,6 +291,49 @@ TF-IDF is cautious: it misses events, especially OPERATIONS (all 9 missed). Embe
 
 **What this suggests (for the paper, not for more tuning):** the embedding model's extra mistakes come from labels whose boundary depends on details (approval vs. review, acquisition vs. collaboration, results vs. preview) that 6–27 training examples cannot teach. More labeled examples of exactly these near-misses, or clearer labeling rules, would likely help more than a different model.
 
+## 7b. Test results (run once, 2026-12-07)
+
+The team agreed the plan before the run: main system = embeddings, setting (a); all six frozen runs reported. Before the run, name variants for the 5 test companies were added to the masking code (from the company names only, not from labels); this left the masked train, dev and external text unchanged. "UnitedHealthcare" (a brand of UnitedHealth Group) stays unmasked, the same way "Janssen" (a J&J brand) is unmasked in train.
+
+Command: `python3 run_test.py --test data/test.csv --train data/train.csv --external data/external_train.csv`. Files: `results/test/pred_*_test.csv` and `results/test/summary_test.csv`.
+
+| Model | Setting | Macro-F1 (95% range) | Micro-F1 (95% range) |
+| --- | --- | --- | --- |
+| **Embeddings** | **(a) ours, main system** | **0.604** (0.461–0.678) | **0.837** (0.756–0.909) |
+| Embeddings | (b) external | 0.232 (0.166–0.283) | 0.400 (0.298–0.496) |
+| Embeddings | (c) ours + external | 0.600 (0.383–0.684) | 0.689 (0.583–0.781) |
+| TF-IDF | (a) ours | 0.424 (0.284–0.515) | 0.759 (0.657–0.854) |
+| TF-IDF | (b) external | 0.188 (0.119–0.232) | 0.297 (0.194–0.403) |
+| TF-IDF | (c) ours + external | 0.409 (0.294–0.492) | 0.689 (0.560–0.804) |
+
+F1 per label, setting (a):
+
+| Label | Test support | TF-IDF | Embeddings |
+| --- | --- | --- | --- |
+| PRODUCT_LAUNCH | 1 | 0.000 | 0.000 |
+| QUARTERLY_RESULTS | 13 | 0.923 | 0.839 |
+| LEGAL | 3 | 0.000 | 0.400 |
+| EXECUTIVE_CHANGE | 1 | 0.000 | 0.000 |
+| MERGER_ACQUISITION | 5 | 0.571 | 1.000 |
+| ANALYST_RATING | 16 | 0.897 | 0.903 |
+| SHAREHOLDER_RETURN | 3 | 0.500 | 0.857 |
+| OPERATIONS | 6 | 0.500 | 0.833 |
+
+Paired comparisons on test (same resampled headlines for both):
+
+| Comparison | Macro-F1 difference (95% range) | Micro-F1 difference (95% range) |
+| --- | --- | --- |
+| Embeddings (a) vs TF-IDF (a) | +0.046 to +0.327; embeddings better in 99% | −0.016 to +0.175; embeddings better in 95% |
+| Embeddings (c) vs (a) | −0.170 to +0.047; (c) better in 31% | −0.228 to −0.075; (c) better in 0% |
+| TF-IDF (c) vs (a) | −0.140 to +0.117; (c) better in 48% | −0.160 to +0.020; (c) better in 6% |
+
+How to read this:
+
+- **The main system held up on unseen companies:** macro-F1 0.604 on test vs 0.591 on dev. The dev-based choice carried over.
+- **Embeddings beat TF-IDF on test on both scores.** On dev, embeddings only won on macro-F1; on test they also win on micro-F1 (0.837 vs 0.759). Embeddings predicted NONE for 55 headlines, the same as the true number (55); TF-IDF predicted 69 and again missed events (e.g. OPERATIONS recall 0.33).
+- **External data did not help, confirming dev.** Macro-F1 is unchanged within noise, and micro-F1 drops (clearly so for embeddings). Same explanation: the external data has no "no event" examples, so the model over-predicts events.
+- **Caveats:** only 100 headlines; PRODUCT_LAUNCH and EXECUTIVE_CHANGE have 1 test example each, so each counts for 1/8 of macro-F1 on a single headline. EXECUTIVE_CHANGE scored 0 for every model on both dev and test (1 training example). Report the ranges, not just the point scores.
+
 ## 8. Who did what
 
 ### Your teammate (Uurdmandakh)
@@ -314,7 +357,7 @@ The proposal also names Syed for annotation and error analysis.
 - Tuned the model on dev, ran experiment (a), and produced `pred_ours_dev.csv`.
 - Ran experiments (b) and (c) with the same frozen setting on the external data, and produced `pred_external_dev.csv` and `pred_ours_plus_external_dev.csv`.
 - Built the light tier-3 model (sentence embeddings), tuned C on dev, and ran all three settings (`pred_*_embed_dev.csv`).
-- Added bootstrap 95% ranges to `score.py` and wrote `error_analysis.py`; summarized the main error patterns (section 7).
+\1\n- Wrote `run_test.py`, added masking for the test companies, and ran the single agreed test run (section 7b).
 
 ### What only you can do
 
@@ -327,7 +370,8 @@ The proposal also names Syed for annotation and error analysis.
 3. **Decide what goes to the test run:** which setting ((a) or (c)) and which model (TF-IDF, embeddings, or both). Choose from the dev results and fix it *before* looking at test. Send your teammate the embedding prediction files (`results/pred_*_embed_dev.csv`) too.
 4. **Error analysis:** first pass done (section 7 and `results/errors/`). Syed can build on it: check the false PRODUCT_LAUNCH, MERGER_ACQUISITION and QUARTERLY_RESULTS headlines, and the 17 errors on headlines the annotator marked unsure.
 5. **Full transformer (optional):** the light version is done. Fine-tuning BERT on Colab is extra, only if time allows.
-6. **The single test run with the team, then the paper.** Proposed plan: main system = embeddings, setting (a); report all six frozen runs as comparisons. Once the team agrees and `data/test.csv` is available, run once:
+6. **The single test run:** done on 2026-12-07 (section 7b). Send `results/test/` to Uurdmandakh to double-check the scores with `score.py`.
+7. **Write the paper.** Do not change any model or re-run test from here on.
 
    ```bash
    python3 run_test.py --test data/test.csv --train data/train.csv --external data/external_train.csv

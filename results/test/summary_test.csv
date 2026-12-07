@@ -1,0 +1,7 @@
+model,setting,macro_f1,macro_95%,macro_f1_supported,micro_f1,micro_95%
+embed,ours,0.604,0.461-0.678,0.604,0.837,0.756-0.909
+embed,external,0.232,0.166-0.283,0.232,0.4,0.298-0.496
+embed,ours_plus_external,0.6,0.383-0.684,0.6,0.689,0.583-0.781
+tfidf,ours,0.424,0.284-0.515,0.424,0.759,0.657-0.854
+tfidf,external,0.188,0.119-0.232,0.188,0.297,0.194-0.403
+tfidf,ours_plus_external,0.409,0.294-0.492,0.409,0.689,0.560-0.804
