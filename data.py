@@ -34,6 +34,12 @@ ALIASES = {
     "Oracle": ["Oracle"],
     "Pfizer": ["Pfizer"],
     "Schlumberger": ["Schlumberger"],
+    # Test companies: variants written from the company names only (not from test labels).
+    "BP": ["BP plc", "BP"],
+    "Intel": ["Intel Corporation", "Intel Corp", "Intel"],
+    "Morgan Stanley": ["Morgan Stanley"],
+    "Starbucks": ["Starbucks Corporation", "Starbucks Corp", "Starbucks"],
+    "UnitedHealth Group": ["UnitedHealth Group", "UnitedHealth", "United Health Group", "United Health"],
 }
 
 
@@ -71,7 +77,9 @@ def mask_company(text, company="", ticker=""):
     text = _PT.sub(lambda m: m.group(0).replace("arget", "ARGETX").replace("ARGETX", "ARGETX"), text)
     names = sorted({n for n in ALIASES.get(company, []) + [company] if n}, key=len, reverse=True)
     for n in names:
-        text = re.sub(rf"(?<!\w){re.escape(n)}(?!\w)", "COMPANY", text, flags=re.I)
+        # Short all-caps names (BP, J&J) are case-sensitive so words like "bp" survive.
+        flags = 0 if (n.isupper() and len(n) <= 3) else re.I
+        text = re.sub(rf"(?<!\w){re.escape(n)}(?!\w)", "COMPANY", text, flags=flags)
     if company == "Target":                      # bare "Target" (not in a price-target phrase)
         text = re.sub(r"(?<!\w)Target(?!\w)", "COMPANY", text)
     if ticker:                                   # tickers: case-sensitive so "cop"/"c" words survive
