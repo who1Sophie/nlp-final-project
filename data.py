@@ -68,6 +68,9 @@ def load_split(path):
     return out, Y
 
 
+# Known issue (left unfixed so the reported results stay reproducible): "$115 Target On Target"
+# is not protected, so it becomes "$115 COMPANY On COMPANY". Affects 1 dev headline, 0 test
+# headlines. A fix would add a pattern like \$[\d.]+\s+target here.
 _PT = re.compile(r"(?i)\b(price|pt|raises|lowers|cuts|boosts|sets|lifts|trims|hikes)\s+target\b|\btarget\s+(price|to\s+\$|of\s+\$)")
 
 

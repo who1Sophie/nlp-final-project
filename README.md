@@ -22,20 +22,30 @@ External data: SentiFM (Jacobs et al., 2018) and EDT (Zhou et al., 2021). Their 
 
 ## Environment
 
-Python [3.x]. Exact package versions used for the reported runs:
+Python 3.13.1 on macOS, CPU only. Exact package versions used for the reported runs (output of `python3 print_versions.py`; also pinned in `requirements.txt`):
 
 ```
-[paste the output of: python print_versions.py]
+python 3.13.1
+pandas 2.2.3
+numpy 2.5.0
+scipy 1.17.0
+scikit-learn 1.8.0
+nltk not installed
+sentence-transformers 6.3.0
+torch 2.12.1
+embedding model sentence-transformers/all-MiniLM-L6-v2
 ```
 
-`print_versions.py` prints the Python version, the versions of every package in `requirements.txt`, and the sentence-embedding model name. Run it in the environment that produced the results and paste its output above, or pin the same versions in `requirements.txt`.
+`requirements.txt` also pins `transformers==5.26.0`. `nltk` is only needed for the WordNet variant of the keyword rules, a dev-only baseline that was not used on test; it was not installed for the reported runs.
 
 ```bash
 pip install -r requirements.txt
-python -c "import nltk; nltk.download('wordnet')"
+python -c "import nltk; nltk.download('wordnet')"   # only for the WordNet keyword variant
 ```
 
-The embedding model `sentence-transformers/all-MiniLM-L6-v2` is downloaded on first use.
+The embedding model `sentence-transformers/all-MiniLM-L6-v2` is downloaded on first use (about 90 MB). The exact revision used, `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, is pinned in `embed_classifier.py`.
+
+**On macOS, use `python3` instead of `python`** in all commands below (the default macOS install has no `python` command).
 
 ## Reproducing the paper
 

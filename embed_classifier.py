@@ -11,6 +11,8 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+# Exact model version used for all reported results (Hugging Face commit).
+EMBED_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
 _encoder = None
 _cache = {}
 
@@ -22,7 +24,7 @@ def embed(texts):
     if missing:
         if _encoder is None:
             from sentence_transformers import SentenceTransformer
-            _encoder = SentenceTransformer(EMBED_MODEL, device="cpu")
+            _encoder = SentenceTransformer(EMBED_MODEL, revision=EMBED_REVISION, device="cpu")
         vecs = _encoder.encode(missing, batch_size=64, normalize_embeddings=True,
                                show_progress_bar=False)
         _cache.update(zip(missing, vecs))

@@ -1,6 +1,10 @@
-pandas
-numpy
-scipy
-scikit-learn
+# Versions used for all reported results (Python 3.13.1, macOS, CPU only).
+pandas==2.2.3
+numpy==2.5.0
+scipy==1.17.0
+scikit-learn==1.8.0
+sentence-transformers==6.3.0
+transformers==5.26.0
+torch==2.12.1
+# Only needed for the WordNet variant of the keyword rules (dev-only baseline; not used on test).
 nltk
-sentence-transformers
