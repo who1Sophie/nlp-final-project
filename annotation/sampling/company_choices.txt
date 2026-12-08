@@ -1,0 +1,22 @@
+Seed 42, 20 per company, near-dup threshold 0.8.
+'usable' = unique headlines that name the company.
+Technology         train -> AAPL  Apple
+Technology         train -> ORCL  Oracle  (replaces MSFT: only 0 usable)
+Technology         dev   -> NVDA  Nvidia
+Technology         test  -> INTC  Intel
+Retail & consumer  train -> AMZN  Amazon
+Retail & consumer  train -> HD    Home Depot  (replaces WMT: only 3 usable)
+Retail & consumer  dev   -> TGT   Target  (replaces COST: only 0 usable)
+Retail & consumer  test  -> SBUX  Starbucks
+Finance            train -> JPM   JPMorgan Chase
+Finance            train -> C     Citigroup  (replaces GS: only 0 usable)
+Finance            dev   -> BAC   Bank of America
+Finance            test  -> MS    Morgan Stanley
+Energy             train -> XOM   ExxonMobil
+Energy             train -> SLB   Schlumberger  (replaces CVX: only 0 usable)
+Energy             dev   -> COP   ConocoPhillips
+Energy             test  -> BP    BP
+Healthcare         train -> PFE   Pfizer
+Healthcare         train -> JNJ   Johnson & Johnson
+Healthcare         dev   -> MRK   Merck
+Healthcare         test  -> UNH   UnitedHealth Group

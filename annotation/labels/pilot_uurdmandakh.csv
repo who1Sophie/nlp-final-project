@@ -1,0 +1,31 @@
+id,ticker,company,sector,split,date,headline,PRODUCT_LAUNCH,QUARTERLY_RESULTS,LEGAL,EXECUTIVE_CHANGE,MERGER_ACQUISITION,ANALYST_RATING,SHAREHOLDER_RETURN,OPERATIONS,NONE,unsure,notes
+25,AAPL,Apple,Technology,train,2020-05-21,"Apple Is Seeking An Executive To Lead Original Podcast Effort, Is Buying Original Podcasts That Would Be Exclusive; New Podcasts Will Help Promote TV+ Video Service",0,0,0,0,0,0,0,0,1,1,"seeking an exec = not yet a change; buying podcasts = content, not M&A"
+79,JPM,JPMorgan Chase,Finance,train,2019-10-14,JPMorgan Chase Q3 2019 Earnings Preview,0,0,0,0,0,0,0,0,1,0,earnings preview (rule 4)
+311,AAPL,Apple,Technology,train,2020-05-01,"Piper Sandler Maintains Overweight on Apple, Raises Price Target to $310",0,0,0,0,0,1,0,0,0,0,
+30,HD,Home Depot,Retail & consumer,train,2015-08-18,Dan Nathan Sees Unusual Options Activity In Home Depot Ahead Of Earnings,0,0,0,0,0,0,0,0,1,0,options activity/commentary (rule 5)
+36,HD,Home Depot,Retail & consumer,train,2011-08-10,"Jefferies Downgrades COST, HD, KSS, LOW, PETM, SPLS, TGT, USTR To Hold",0,0,0,0,0,1,0,0,0,0,"real downgrade of HD, even though other tickers are listed"
+8,AMZN,Amazon,Retail & consumer,train,2020-05-01,"MKM Partners Maintains Buy on Amazon.com, Raises Price Target to $2525",0,0,0,0,0,1,0,0,0,0,
+44,ORCL,Oracle,Technology,train,2016-06-03,2 Issues Oracle Investors Should Keep An Eye On,0,0,0,0,0,0,0,0,1,0,
+17,SLB,Schlumberger,Energy,train,2014-04-17,"Schlumberger Reports Q1 EPS of $1.21, Inline; Revenue of $11.24B vs $11.54B Est",0,1,0,0,0,0,0,0,0,0,
+76,XOM,ExxonMobil,Energy,train,2019-01-23,"ExxonMobil, Renewable Energy Group Partner with Clariant to Advance Cellulosic Biofuel Research",0,0,0,0,0,0,0,0,1,1,"partnership - tricky pair, decide in pilot"
+84,XOM,ExxonMobil,Energy,train,2018-08-30,PreMarket Prep Opening NYSE Imbalance Update: Ford 433k Shares To Sell; General Electric 167k To Sell; Bank Of America 143 To Sell; ExxonMobil 119k To Sell; Salesforce 81k To Sell; Square 22k To Buy; Wells Fargo 58k To Sell,0,0,0,0,0,0,0,0,1,0,market roundup (rule 6)
+67,JNJ,Johnson & Johnson,Healthcare,train,2018-12-14,Hearing Wells Fargo Analyst Said J&J Shares Appear Oversold Amid Talc Report,0,0,0,0,0,0,0,0,1,1,"analyst comment, no rating action. talc report is news, not a lawsuit"
+380,JNJ,Johnson & Johnson,Healthcare,train,2012-05-09,"Option Alert: Johnson & Johnson July 67.5 Calls; Block Trade: 10,000 Contracts; Currently $64.41",0,0,0,0,0,0,0,0,1,0,options trade
+364,JPM,JPMorgan Chase,Finance,train,2019-10-28,JPMorgan closes special situation fund with over $1B in commitments,0,0,0,0,0,0,0,0,1,1,"fund closing - business event, no label fits"
+22,AAPL,Apple,Technology,train,2020-04-17,"Goldman Turns Bearish On Apple, Qualcomm, Projects 36% Drop In Q2 iPhone Sales",0,0,0,0,0,1,0,0,0,0,
+361,XOM,ExxonMobil,Energy,train,2019-11-01,Exxon Mobil shares are trading higher after the company reported better-than-expected Q3 EPS and sales results.,0,1,0,0,0,1,0,0,0,0,(rule 8) it but happened after something
+48,C,Citigroup,Finance,train,2019-11-04,"JP Morgan Maintains Overweight on Citigroup, Raises Price Target to $84.5",0,0,0,0,1,1,0,0,0,0,
+24,SLB,Schlumberger,Energy,train,2015-02-18,"BMO Capital Initiates Coverage on Schlumberger at Outperform, Announces $105.00 PT",0,0,0,0,0,1,0,0,0,0,initiating coverage = rating action
+49,ORCL,Oracle,Technology,train,2012-04-27,Judge Dismisses Art Technology's Case Over Oracle Bid,0,0,1,0,0,0,0,0,0,0,
+336,HD,Home Depot,Retail & consumer,train,2019-11-29,"Zacks Value Trader Highlights: Apple, Disney, Home Depot, UnitedHealth and Union Pacific",0,0,0,0,0,0,0,0,1,0,
+52,PFE,Pfizer,Healthcare,train,2017-10-11,"Pre-Market Imbalance Update: GE 285K Shares To Sell, NIKE 78K Shares To Buy, Colgate-Palmolive 47K To Buy, Pfizer 45K To Sell, Alibaba 45K To Buy",0,0,0,0,0,0,0,0,1,0,market roundup (rule 6)
+95,C,Citigroup,Finance,train,2017-01-18,"Citigroup CFO Says Equity Trading In Dec. Stronger Than Anticipated, Client Trading Activity Has Been Good So Far In 2017",0,1,0,0,0,0,0,0,0,1,CFO intra-quarter business update - counts as guidance?
+109,JNJ,Johnson & Johnson,Healthcare,train,2013-11-27,J&J Says May Pay $1B in Medical Costs Related to Hip Settlement,0,0,1,0,0,0,0,0,0,0,
+367,C,Citigroup,Finance,train,2019-01-31,Analysts React To C.H. Robinson's Q4 Results,0,0,0,0,0,0,0,0,1,0,C.H. Robinson is a different company <- fix it?
+53,PFE,Pfizer,Healthcare,train,2016-05-26,UPDATE: Filing Out Regarding Pfizer Tender Offer,0,0,0,0,1,0,0,0,0,1,tender offer usually = buying a target company
+342,ORCL,Oracle,Technology,train,2011-04-25,Deutsche Bank Raises PT on Oracle To $30,0,0,0,0,0,1,0,0,0,0,
+6,AMZN,Amazon,Retail & consumer,train,2020-05-13,Amazon to Extend France Warehouse Closures to May 18,0,0,0,0,0,0,0,1,0,0,
+345,PFE,Pfizer,Healthcare,train,2016-12-07,"Citi Global Healthcare Conf. Takes Place Today; Presenters Include Pfizer, Aerie Pharmaceuticals, Bristol-Myers, Alexion, Illumina, & Envision Healthcare",0,0,0,0,0,0,0,0,1,0,
+353,SLB,Schlumberger,Energy,train,2012-04-20,UPDATE: Schlumberger Posts Rise In Q1 Profit,0,1,0,0,0,0,0,0,0,0,
+352,AMZN,Amazon,Retail & consumer,train,2020-05-11,AMC Shares Largely Unaffected As Traders Circulate Word CNBC's David Faber Questioned Amazon Rumor,0,0,0,0,0,0,0,0,1,1,Amazon rumor - deal not stated in headline
+58,JPM,JPMorgan Chase,Finance,train,2018-10-03,"JPMorgan to Expand in New England Region, Open 60 Branches",0,0,0,0,0,0,0,1,0,1,expansion - no label fits; SUPPLY_CHAIN?

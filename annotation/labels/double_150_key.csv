@@ -1,0 +1,151 @@
+id,company,split
+274,BP,test
+64,Intel,test
+373,ExxonMobil,train
+299,Morgan Stanley,test
+291,Intel,test
+100,Intel,test
+233,Morgan Stanley,test
+71,Pfizer,train
+257,Intel,test
+312,Starbucks,test
+32,Citigroup,train
+43,Intel,test
+116,Intel,test
+39,Starbucks,test
+69,UnitedHealth Group,test
+189,BP,test
+270,Amazon,train
+261,Starbucks,test
+185,Intel,test
+196,Johnson & Johnson,train
+98,UnitedHealth Group,test
+164,JPMorgan Chase,train
+91,Morgan Stanley,test
+368,JPMorgan Chase,train
+110,Johnson & Johnson,train
+9,Schlumberger,train
+338,Apple,train
+355,Pfizer,train
+154,Starbucks,test
+99,Morgan Stanley,test
+75,UnitedHealth Group,test
+54,Intel,test
+237,Morgan Stanley,test
+41,UnitedHealth Group,test
+137,Morgan Stanley,test
+29,Schlumberger,train
+175,Starbucks,test
+94,Morgan Stanley,test
+23,UnitedHealth Group,test
+104,Intel,test
+176,Pfizer,train
+327,BP,test
+334,BP,test
+57,Morgan Stanley,test
+40,Starbucks,test
+310,BP,test
+386,Johnson & Johnson,train
+141,Oracle,train
+285,Morgan Stanley,test
+229,Apple,train
+383,Starbucks,test
+11,Apple,train
+243,Intel,test
+14,Intel,test
+102,Home Depot,train
+247,UnitedHealth Group,test
+96,BP,test
+131,BP,test
+144,Starbucks,test
+219,UnitedHealth Group,test
+397,Home Depot,train
+86,Intel,test
+88,BP,test
+77,Morgan Stanley,test
+375,BP,test
+121,Starbucks,test
+382,BP,test
+223,ExxonMobil,train
+160,UnitedHealth Group,test
+385,Starbucks,test
+378,Citigroup,train
+105,Starbucks,test
+374,Oracle,train
+45,Amazon,train
+228,UnitedHealth Group,test
+325,UnitedHealth Group,test
+377,Schlumberger,train
+179,Intel,test
+26,UnitedHealth Group,test
+372,Morgan Stanley,test
+136,Citigroup,train
+170,Morgan Stanley,test
+114,UnitedHealth Group,test
+309,Intel,test
+298,BP,test
+112,UnitedHealth Group,test
+253,Citigroup,train
+31,UnitedHealth Group,test
+140,BP,test
+266,Starbucks,test
+393,UnitedHealth Group,test
+27,Home Depot,train
+319,Morgan Stanley,test
+296,Johnson & Johnson,train
+3,Oracle,train
+358,BP,test
+35,Morgan Stanley,test
+46,UnitedHealth Group,test
+282,ExxonMobil,train
+50,JPMorgan Chase,train
+21,Intel,test
+60,Starbucks,test
+119,BP,test
+269,Morgan Stanley,test
+56,Oracle,train
+28,Morgan Stanley,test
+186,Citigroup,train
+5,Amazon,train
+20,UnitedHealth Group,test
+232,Morgan Stanley,test
+182,Starbucks,test
+126,JPMorgan Chase,train
+172,Intel,test
+63,ExxonMobil,train
+159,BP,test
+263,Oracle,train
+225,Starbucks,test
+138,Schlumberger,train
+305,Intel,test
+211,Morgan Stanley,test
+360,BP,test
+132,Starbucks,test
+200,BP,test
+359,UnitedHealth Group,test
+169,Starbucks,test
+356,UnitedHealth Group,test
+106,Apple,train
+216,Home Depot,train
+72,Starbucks,test
+192,Starbucks,test
+214,Pfizer,train
+288,JPMorgan Chase,train
+117,Intel,test
+7,Pfizer,train
+19,Morgan Stanley,test
+178,Morgan Stanley,test
+38,Johnson & Johnson,train
+387,Amazon,train
+396,Intel,test
+87,ExxonMobil,train
+351,BP,test
+277,BP,test
+37,Home Depot,train
+317,Schlumberger,train
+70,Intel,test
+267,BP,test
+73,Apple,train
+47,Starbucks,test
+366,UnitedHealth Group,test
+171,Amazon,train
