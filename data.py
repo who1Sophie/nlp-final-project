@@ -13,7 +13,7 @@ import pandas as pd
 EVENT_LABELS = [
     "PRODUCT_LAUNCH", "QUARTERLY_RESULTS", "LEGAL", "EXECUTIVE_CHANGE",
     "MERGER_ACQUISITION", "ANALYST_RATING", "SHAREHOLDER_RETURN",
-    "OPERATIONS",  # decided: OPERATIONS (not SUPPLY_CHAIN), as used in all labeled files
+    "OPERATIONS",  # renamed from SUPPLY_CHAIN after the pilot (guidelines v2)
 ]
 
 # Extra ways each company is written in headlines (for masking).

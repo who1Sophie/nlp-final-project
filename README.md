@@ -1,75 +1,105 @@
-# Company Event Detection from News Headlines
+# Economic Event Detection in Company News
 
-Classify a one-line company news headline into 8 event types (or NONE), and test whether it works on **companies the model has never seen**. Train, dev and test use different companies.
+NLP final project (CSCI-UA.0469, Fall 2026), Team 9: Uurdmandakh Munkhbayar, Sophie Zhao, Syed Muhammad Gillani.
 
-For a plain-English explanation of the whole project, see `NLP_Project_Plain_English_Guide.md`. For an assessment of strengths and limitations, see `Project_Evaluation.md`.
+We classify company news headlines into eight event types (PRODUCT_LAUNCH, QUARTERLY_RESULTS, LEGAL, EXECUTIVE_CHANGE, MERGER_ACQUISITION, ANALYST_RATING, SHAREHOLDER_RETURN, OPERATIONS) or NONE. Train, dev and test contain different companies, so every score measures performance on companies the model has never seen.
 
-## Setup
+For a longer explanation of the project, see `NLP_Project_Plain_English_Guide.md`. For a critical review of the results, see `Project_Evaluation.md`.
 
-```bash
-pip install -r requirements.txt
-```
-
-Python 3.13, CPU only. The first run of the embedding model downloads `sentence-transformers/all-MiniLM-L6-v2` (about 90 MB; the exact revision is pinned in `embed_classifier.py`).
-
-## Data (`data/`)
+## Data
 
 | File | Contents |
 | --- | --- |
-| `train.csv` | 500 headlines, 10 companies |
-| `dev.csv` | 200 headlines, 5 other companies |
-| `test.csv` | 100 headlines, 5 further companies (used once, 2026-12-07) |
-| `external_train.csv` | 1,400 SentiFM/EDT rows mapped to 4 of our labels (built with `make_external.py`) |
-| `label_mapping.csv` | Which source types became which of our labels |
+| `data/train.csv` | 500 headlines, 10 companies (frozen) |
+| `data/dev.csv` | 200 headlines, 5 companies (frozen) |
+| `data/test.csv` | 100 headlines, 5 companies (frozen, used once) |
+| `data/external_train.csv` | 1,400 SentiFM and EDT examples mapped to our labels (training only) |
+| `data/label_mapping.csv` | Which SentiFM / EDT type maps to which of our labels |
 
-## Run order
+Source: Benzinga headlines published on Kaggle as [dataset name] ([URL]). [How the 800 headlines were sampled: TODO, Uurdmandakh.]
 
-All commands are run from the project folder. Settings are frozen; nothing below should be re-tuned.
+External data: SentiFM (Jacobs et al., 2018) and EDT (Zhou et al., 2021). Their original files are not included here; `make_external.py` rebuilds `external_train.csv` from them.
 
-```bash
-# 1. (Already done) Choose settings on dev, training on train only
-python3 tune.py --train data/train.csv --dev data/dev.csv            # TF-IDF: 30 settings -> logreg C=0.1 both
-python3 tune.py --train data/train.csv --dev data/dev.csv --embed    # embeddings: 5 C values -> C=0.3
+## Environment
 
-# 2. Dev experiments: settings ours / external / ours_plus_external, for each model
-python3 run_experiment.py --setting ours --train data/train.csv --dev data/dev.csv --baselines
-python3 run_experiment.py --setting external --external data/external_train.csv --train data/train.csv --dev data/dev.csv
-python3 run_experiment.py --setting ours_plus_external --external data/external_train.csv --train data/train.csv --dev data/dev.csv
-#    add --model embed to any of these for the embedding model
-mv pred_*_dev.csv results/
+Python 3.13.1 on macOS, CPU only. Exact package versions used for the reported runs (output of `python3 print_versions.py`; also pinned in `requirements.txt`):
 
-# 3. Score prediction files, with bootstrap 95% ranges
-python3 score.py data/dev.csv results/pred_ours_dev.csv results/pred_ours_embed_dev.csv
-python3 score.py data/dev.csv results/pred_ours_dev.csv --compare results/pred_ours_embed_dev.csv
-
-# 4. Error analysis on dev
-python3 error_analysis.py --gold data/dev.csv --pred results/pred_ours_embed_dev.csv --other results/pred_ours_dev.csv --out results/errors
-
-# 5. (Already done, ONCE) The test run: six frozen models + two baselines
-python3 run_test.py --test data/test.csv --train data/train.csv --external data/external_train.csv
+```
+python 3.13.1
+pandas 2.2.3
+numpy 2.5.0
+scipy 1.17.0
+scikit-learn 1.8.0
+nltk not installed
+sentence-transformers 6.3.0
+torch 2.12.1
+embedding model sentence-transformers/all-MiniLM-L6-v2
 ```
 
-Do not re-run step 5. The models were run on test on 2026-12-07; the baselines were added afterwards with `--baselines-only`, without re-running the models.
+`requirements.txt` also pins `transformers==5.26.0`. `nltk` is only needed for the WordNet variant of the keyword rules, a dev-only baseline that was not used on test; it was not installed for the reported runs.
 
-## Code
+```bash
+pip install -r requirements.txt
+python -c "import nltk; nltk.download('wordnet')"   # only for the WordNet keyword variant
+```
 
-| File | Purpose |
+The embedding model `sentence-transformers/all-MiniLM-L6-v2` is downloaded on first use (about 90 MB). The exact revision used, `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, is pinned in `embed_classifier.py`.
+
+**On macOS, use `python3` instead of `python`** in all commands below (the default macOS install has no `python` command).
+
+## Reproducing the paper
+
+All settings were fixed on dev and are frozen in `run_experiment.py` and `run_test.py` (TF-IDF: logistic regression, C = 0.1, word + character n-grams; embeddings: C = 0.3). Logistic regression is deterministic, so rerunning the commands below gives the same predictions.
+
+1. Model selection on dev (reproduces the choice; nothing needs to change afterwards):
+
+   ```bash
+   python tune.py --train data/train.csv --dev data/dev.csv
+   python tune.py --train data/train.csv --dev data/dev.csv --embed
+   ```
+
+2. Dev runs for the three training settings. Repeat each with `--model embed`. Prediction files are written to the current folder as `pred_<setting>[_embed]_dev.csv`; the copies reported in the paper are in `results/`.
+
+   ```bash
+   python run_experiment.py --setting ours --train data/train.csv --dev data/dev.csv --baselines
+   python run_experiment.py --setting external --external data/external_train.csv --train data/train.csv --dev data/dev.csv
+   python run_experiment.py --setting ours_plus_external --external data/external_train.csv --train data/train.csv --dev data/dev.csv
+   ```
+
+3. The single test run. It was run once, on 2026-12-07, and its outputs are in `results/test/`. Do not rerun it to tune anything.
+
+   ```bash
+   python run_test.py --test data/test.csv --train data/train.csv --external data/external_train.csv
+   ```
+
+### Which command produces which table
+
+| Paper | Source |
 | --- | --- |
-| `data.py` | Loading, labels, company-name masking, writing prediction files |
-| `baselines.py` | Most-frequent and keyword-rule baselines |
-| `classifier.py` | TF-IDF + logistic regression (one-vs-rest) |
-| `embed_classifier.py` | Sentence embeddings + logistic regression (main system) |
-| `tune.py` | Setting selection on dev |
-| `run_experiment.py` | Dev experiments |
-| `run_test.py` | The single test run |
-| `score.py` | Per-label P/R/F1, macro/micro-F1, bootstrap ranges |
-| `error_analysis.py` | Error tables |
-| `make_external.py` | Builds `external_train.csv` from SentiFM/EDT |
+| Table 1, label counts | Counts of the label columns in `data/train.csv`, `data/dev.csv`, `data/test.csv` |
+| Table 1, agreement (κ) | Computed by Uurdmandakh from the two double-annotated files (script not in this repo) |
+| Table 2, dev results | `python score.py data/dev.csv results/pred_*_dev.csv`; rule rows from `run_experiment.py --baselines` |
+| Table 3, test results | `results/test/summary_test.csv` and `results/test/summary_baselines_test.csv` |
+| Table 4, per-label test F1 | `python score.py data/test.csv results/test/pred_ours_test.csv results/test/pred_ours_embed_test.csv` |
+| Table 5, dev error groups | `python error_analysis.py --gold data/dev.csv --pred results/pred_ours_embed_dev.csv --other results/pred_ours_dev.csv --out results/errors`; the cause for each error was assigned by hand and is in `results/errors/dev_errors_main_system.csv` |
+| Paired comparisons in Section 6 | `python score.py data/test.csv results/test/pred_ours_test.csv --compare results/test/pred_ours_embed_test.csv` (and the same on dev) |
 
-## Results
+## Main results
 
-`results/` holds dev predictions, `results/errors/` the error tables, and `results/test/` the test predictions and summaries. Main system on test (embeddings, setting ours): macro-F1 0.604, micro-F1 0.837. Keyword rules: 0.611 / 0.667. Human upper bound: 0.922 macro-F1. Details and caveats are in section 7b of the guide.
+Test set, 100 headlines from five unseen companies:
 
-## Known issues
+| System | Macro-F1 (95% range) | Micro-F1 (95% range) |
+| --- | --- | --- |
+| Embeddings + LR, our data (main system) | 0.604 (0.461–0.678) | 0.837 (0.756–0.909) |
+| TF-IDF + LR, our data | 0.424 (0.284–0.515) | 0.759 (0.657–0.854) |
+| Keyword rules | 0.611 (0.374–0.699) | 0.667 (0.574–0.750) |
+| Most frequent (NONE) | 0.000 | 0.000 |
+| Human upper bound (mean of two annotators) | 0.922 | 0.933 |
 
-- Masking: "$115 Target On Target" becomes "$115 COMPANY On COMPANY" (the price-target cue is lost). Affects 1 dev headline and no test headlines; left unfixed so the reported results stay reproducible.
+## Known issues in the code
+
+These were found after the test run and are left unfixed on purpose, so that the code still produces the reported results.
+
+- **Masking of "Target".** `mask_company` in `data.py` protects "price target" only after words such as *raises* or *price*. In "CFRA Maintains Hold, $115 Target On Target", both mentions become `COMPANY`. Only Target headlines are affected, and they are all in dev. A fix would add a pattern such as `\$[\d.]+\s+target` to `_PT`.
+- **Broad keyword triggers.** Some triggers in `baselines.py` also match unrelated uses: `buy` matches "Buy rating", `release` matches "press release", and `ceo` matches any CEO comment. The lists were drafted while reading the first 100 dev headlines (so dev scores for the rules are optimistic) and frozen before the test run.
+- **Dev scores are slightly optimistic.** `tune.py` compares 30 TF-IDF and 5 embedding settings on the same 200 dev headlines. The test scores are the ones to report.
