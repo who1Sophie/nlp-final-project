@@ -83,6 +83,7 @@ All settings were fixed on dev and are frozen in `run_experiment.py` and `run_te
 | Table 4, per-label test F1 | `python score.py data/test.csv results/test/pred_ours_test.csv results/test/pred_ours_embed_test.csv` |
 | Table 5, dev error groups | `python error_analysis.py --gold data/dev.csv --pred results/pred_ours_embed_dev.csv --other results/pred_ours_dev.csv --out results/errors`; the cause for each error was assigned by hand and is in `results/errors/dev_errors_main_system.csv` |
 | Paired comparisons in Section 6 | `python score.py data/test.csv results/test/pred_ours_test.csv --compare results/test/pred_ours_embed_test.csv` (and the same on dev) |
+| Six-type macro-F1 and paired comparison in Section 7.2 | python score_six_labels.py |
 
 ## Main results
 
