@@ -16,7 +16,7 @@ Written after the single test run (2026-12-07). Numbers come from section 7b of 
 ### Label quality is measured, and there is a human ceiling
 
 - Syed and Uurdmandakh double-labeled **all 100 test headlines and 50 train headlines**: 131 of 150 identical, Cohen's κ = **0.785** overall (**0.835** on test). All 19 disagreements were adjudicated.
-- Scoring one annotator against the adjudicated labels gives a **human upper bound of macro-F1 0.922**.
+- Scoring each annotator against the final labels and taking the **mean of the two** gives a **human upper bound of macro-F1 0.922** (micro-F1 0.933).
 - Our main system (0.604) is therefore about **two thirds of the way to human performance** (0.604 / 0.922 ≈ 0.66). This tells the reader how hard the task is and how much room is left, which a baseline alone cannot.
 
 ### The results are reasonable, and they held up
@@ -45,7 +45,7 @@ Test results, produced by `run_test.py --baselines-only` (the keyword lists were
 | Keyword rules | 0.611 (0.374–0.699) | 0.667 (0.574–0.750) |
 | **Embeddings (a), main system** | **0.604** (0.461–0.678) | **0.837** (0.756–0.909) |
 | TF-IDF (a) | 0.424 (0.284–0.515) | 0.759 (0.657–0.854) |
-| Human upper bound | 0.922 | |
+| Human upper bound (mean of two annotators) | 0.922 | 0.933 |
 
 Paired comparison, embeddings vs. keyword rules: macro-F1 difference −0.084 to +0.192 (a **tie**; embeddings ahead in 68% of resamples); micro-F1 difference +0.079 to +0.265 (embeddings better in **100%** of resamples).
 
@@ -54,7 +54,7 @@ How to say it in the paper:
 - On macro-F1, the learned models do **not** beat hand-written rules. The rules fire on rare labels (PRODUCT_LAUNCH 1.00, EXECUTIVE_CHANGE 0.22 on test) where the models have almost no training examples.
 - The embedding model wins clearly on micro-F1 (0.84 vs. 0.67): it is right on far more headlines overall, because the rules over-tag (e.g. QUARTERLY_RESULTS precision 0.57, EXECUTIVE_CHANGE precision 0.13).
 - **The rules were drafted while looking at dev.** Words like "remodel", "hiring", "restart" and "offload" each appear once in dev and never in train. They were frozen before test, so the test score is fair, but they are not a blind baseline. Say this explicitly when explaining the tie.
-- **Some triggers are very broad.** "ceo"/"cfo" fire on any executive comment (6 of 7 false EXECUTIVE_CHANGE tags on test are "CEO says…"). "buy" fires on "Buy" ratings and fund holdings reports (all 12 false MERGER_ACQUISITION tags contain "buy" or "stake").
+- **Some triggers are very broad.** "release" also matches "press release" (no test errors from this). "ceo"/"cfo" fire on any executive comment (6 of 7 false EXECUTIVE_CHANGE tags on test are "CEO says…"). "buy" fires on "Buy" ratings and fund holdings reports (all 12 false MERGER_ACQUISITION tags contain "buy" or "stake").
 - Takeaway: with 500 training headlines, learning beats rules on the common labels but not on the rare ones. The two approaches are complementary.
 
 ### Model selection used macro-F1, and dev scores are optimistic

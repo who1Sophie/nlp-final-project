@@ -269,7 +269,7 @@ python3 score.py data/dev.csv results/pred_ours_dev.csv --compare results/pred_o
 python3 error_analysis.py --gold data/dev.csv --pred results/pred_ours_embed_dev.csv --other results/pred_ours_dev.csv --out results/errors
 ```
 
-Files in `results/errors/`: `errors_<model>.csv` (every wrong headline, with gold, prediction, error type and the annotator's unsure flag and notes), `label_errors_<model>.csv` (false positives and misses per label), and `disagreements.csv` (headlines where TF-IDF and embeddings differ, and who was right).
+Files in `results/errors/`: `dev_errors_main_system.csv` (every dev error of the main system with a cause group assigned by hand; this is the source of the paper's error-group table), `errors_<model>.csv` (every wrong headline, with gold, prediction, error type and the annotator's unsure flag and notes), `label_errors_<model>.csv` (false positives and misses per label), and `disagreements.csv` (headlines where TF-IDF and embeddings differ, and who was right).
 
 **The two models make opposite kinds of mistakes.**
 
@@ -309,11 +309,11 @@ Command: `python3 run_test.py --test data/test.csv --train data/train.csv --exte
 | TF-IDF | (c) ours + external | 0.409 (0.294–0.492) | 0.689 (0.560–0.804) |
 | Baseline | Most frequent | 0.000 | 0.000 |
 | Baseline | Keyword rules | 0.611 (0.374–0.699) | 0.667 (0.574–0.750) |
-| Humans | One annotator vs. adjudicated labels | 0.922 | |
+| Humans | Human upper bound (mean of the two annotators) | 0.922 | 0.933 |
 
 The baselines were added afterwards with `python3 run_test.py --baselines-only ...` (the six models were not re-run). The keyword lists were fixed before the test run.
 
-**Human ceiling:** Syed and Uurdmandakh double-labeled all 100 test and 50 train headlines: 131 of 150 identical, Cohen's κ 0.785 (0.835 on test), all 19 disagreements adjudicated. One annotator scored against the adjudicated labels reaches macro-F1 0.922, so the main system (0.604) is about two thirds of the way to human performance.
+**Human ceiling:** Syed and Uurdmandakh double-labeled all 100 test and 50 train headlines: 131 of 150 identical, Cohen's κ 0.785 (0.835 on test), all 19 disagreements adjudicated. Scoring each annotator against the final labels and taking the mean of the two gives the human upper bound: macro-F1 0.922, micro-F1 0.933. The main system (0.604 macro) is about two thirds of the way to human performance.
 
 F1 per label, setting (a):
 
@@ -343,7 +343,7 @@ How to read this:
 - **Embeddings beat TF-IDF on test on both scores.** On dev, embeddings only won on macro-F1; on test they also win on micro-F1 (0.837 vs 0.759). Embeddings predicted NONE for 55 headlines, the same as the true number (55); TF-IDF predicted 69 and again missed events (e.g. OPERATIONS recall 0.33).
 - **Keyword rules tie with embeddings on macro-F1 (0.611 vs 0.604); embeddings win clearly on micro-F1 (0.837 vs 0.667).** The rules catch the rare labels (PRODUCT_LAUNCH, EXECUTIVE_CHANGE) the models barely saw in training, but over-tag on common ones. The paper should say this openly, together with two facts:
   - **The rules were drafted while looking at dev.** Words like "remodel", "hiring", "restart" and "offload" each appear once in dev and never in train. They were frozen before test, so the test score is fair, but they are not a "blind" baseline.
-  - **Some triggers are very broad, which explains their low precision.** "ceo"/"cfo" fire on any executive comment: 6 of the 7 false EXECUTIVE_CHANGE tags on test are "CEO says…" or "CFO warns…" (precision 0.13). "buy" fires on analyst "Buy" ratings and on "Fund X Buys COMPANY" holdings reports: all 12 false MERGER_ACQUISITION tags on test contain "buy" (including "buyback") or "stake".
+  - **Some triggers are very broad, which explains their low precision.** "release" also matches "press release" (this caused no errors on test, where PRODUCT_LAUNCH precision was 1.00). "ceo"/"cfo" fire on any executive comment: 6 of the 7 false EXECUTIVE_CHANGE tags on test are "CEO says…" or "CFO warns…" (precision 0.13). "buy" fires on analyst "Buy" ratings and on "Fund X Buys COMPANY" holdings reports: all 12 false MERGER_ACQUISITION tags on test contain "buy" (including "buyback") or "stake".
 - **External data did not help, confirming dev.** Macro-F1 is unchanged within noise, and micro-F1 drops (clearly so for embeddings). Same explanation: the external data has no "no event" examples, so the model over-predicts events.
 - **Caveats:** only 100 headlines; PRODUCT_LAUNCH and EXECUTIVE_CHANGE have 1 test example each, so each counts for 1/8 of macro-F1 on a single headline. EXECUTIVE_CHANGE scored 0 for every model on both dev and test (1 training example). Report the ranges, not just the point scores.
 
@@ -351,7 +351,7 @@ How to read this:
 
 - **Leakage check (Syed):** no headline appears in more than one of external, train, dev and test (verified: 0 overlaps for every pair).
 - **Masking bug:** "CFRA Maintains Hold, $115 Target On Target" becomes "$115 COMPANY On COMPANY", so the price-target cue is lost. Only Target headlines are affected: 1 dev headline, no test headlines. Left unfixed on purpose so the code still reproduces the reported results; noted in `data.py`.
-- **Reproducibility:** package versions and the exact embedding-model revision are pinned (`requirements.txt`, `embed_classifier.py`). Pinning did not change any dev prediction file. `README.md` gives the run order.
+- **Reproducibility:** package versions and the exact embedding-model revision are pinned (`requirements.txt`, `embed_classifier.py`); `python3 print_versions.py` prints the environment. Pinning did not change any dev prediction file. `README.md` gives the run order and maps each paper table to the command or file that produces it. On macOS, use `python3` instead of `python`.
 
 ## 8. Who did what
 
