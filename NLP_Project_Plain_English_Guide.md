@@ -227,7 +227,9 @@ How to read this:
 - **Why:** the embedding model already knows what words mean from pretraining. It now finds rare labels TF-IDF missed: OPERATIONS 0.000 → 0.500, PRODUCT_LAUNCH 0.000 → 0.235, SHAREHOLDER_RETURN 0.667 → 1.000. EXECUTIVE_CHANGE is still 0 (1 training example).
 - **The cost:** it tags more headlines as events (94 predicted NONE vs 137 for TF-IDF; true NONE = 118). Precision drops for MERGER_ACQUISITION (0.31) and PRODUCT_LAUNCH (0.13), so micro-F1 is a little lower (0.704 vs 0.753; embeddings ahead in only 14% of resamples).
 - **External data hurts the embedding model more clearly:** (a) 0.591 → (c) 0.461. Same reason as before: no "no event" rows, so the model over-predicts events.
-- **Caveat:** C was chosen on dev, so dev numbers are slightly optimistic for both models. Only the test run gives a clean number.
+- **Where the macro-F1 gap comes from:** most of it is 8 headlines in 3 rare labels: OPERATIONS (4 more found), SHAREHOLDER_RETURN (2) and PRODUCT_LAUNCH (2). MERGER_ACQUISITION actually got worse.
+- **Why we picked embeddings even though micro-F1 was lower on dev:** macro-F1 was agreed in advance as the main score, because it counts every label equally and our research question is about all 8 event types, including the rare ones. Micro-F1 is dominated by NONE and the two common labels. (On test, embeddings won on both scores.)
+- **Caveat:** settings were chosen on the same 200 dev headlines they are scored on (30 TF-IDF settings, 5 embedding settings), so dev numbers are optimistic for both models. The test numbers (section 7b) are the headline result.
 
 To run it:
 
@@ -339,9 +341,17 @@ How to read this:
 
 - **The main system held up on unseen companies:** macro-F1 0.604 on test vs 0.591 on dev. The dev-based choice carried over.
 - **Embeddings beat TF-IDF on test on both scores.** On dev, embeddings only won on macro-F1; on test they also win on micro-F1 (0.837 vs 0.759). Embeddings predicted NONE for 55 headlines, the same as the true number (55); TF-IDF predicted 69 and again missed events (e.g. OPERATIONS recall 0.33).
-- **Keyword rules tie with embeddings on macro-F1 (0.611 vs 0.604); embeddings win clearly on micro-F1 (0.837 vs 0.667).** The rules catch the rare labels (PRODUCT_LAUNCH, EXECUTIVE_CHANGE) the models barely saw in training, but over-tag on common ones. The paper should say this openly.
+- **Keyword rules tie with embeddings on macro-F1 (0.611 vs 0.604); embeddings win clearly on micro-F1 (0.837 vs 0.667).** The rules catch the rare labels (PRODUCT_LAUNCH, EXECUTIVE_CHANGE) the models barely saw in training, but over-tag on common ones. The paper should say this openly, together with two facts:
+  - **The rules were drafted while looking at dev.** Words like "remodel", "hiring", "restart" and "offload" each appear once in dev and never in train. They were frozen before test, so the test score is fair, but they are not a "blind" baseline.
+  - **Some triggers are very broad, which explains their low precision.** "ceo"/"cfo" fire on any executive comment: 6 of the 7 false EXECUTIVE_CHANGE tags on test are "CEO says…" or "CFO warns…" (precision 0.13). "buy" fires on analyst "Buy" ratings and on "Fund X Buys COMPANY" holdings reports: all 12 false MERGER_ACQUISITION tags on test contain "buy" (including "buyback") or "stake".
 - **External data did not help, confirming dev.** Macro-F1 is unchanged within noise, and micro-F1 drops (clearly so for embeddings). Same explanation: the external data has no "no event" examples, so the model over-predicts events.
 - **Caveats:** only 100 headlines; PRODUCT_LAUNCH and EXECUTIVE_CHANGE have 1 test example each, so each counts for 1/8 of macro-F1 on a single headline. EXECUTIVE_CHANGE scored 0 for every model on both dev and test (1 training example). Report the ranges, not just the point scores.
+
+## 7c. Known issues and checks
+
+- **Leakage check (Syed):** no headline appears in more than one of external, train, dev and test (verified: 0 overlaps for every pair).
+- **Masking bug:** "CFRA Maintains Hold, $115 Target On Target" becomes "$115 COMPANY On COMPANY", so the price-target cue is lost. Only Target headlines are affected: 1 dev headline, no test headlines. Left unfixed on purpose so the code still reproduces the reported results; noted in `data.py`.
+- **Reproducibility:** package versions and the exact embedding-model revision are pinned (`requirements.txt`, `embed_classifier.py`). Pinning did not change any dev prediction file. `README.md` gives the run order.
 
 ## 8. Who did what
 

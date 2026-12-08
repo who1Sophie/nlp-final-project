@@ -53,8 +53,19 @@ How to say it in the paper:
 
 - On macro-F1, the learned models do **not** beat hand-written rules. The rules fire on rare labels (PRODUCT_LAUNCH 1.00, EXECUTIVE_CHANGE 0.22 on test) where the models have almost no training examples.
 - The embedding model wins clearly on micro-F1 (0.84 vs. 0.67): it is right on far more headlines overall, because the rules over-tag (e.g. QUARTERLY_RESULTS precision 0.57, EXECUTIVE_CHANGE precision 0.13).
-- The rules were drafted while looking at the first 100 dev headlines, but they were frozen before test, so the test score is a fair one.
+- **The rules were drafted while looking at dev.** Words like "remodel", "hiring", "restart" and "offload" each appear once in dev and never in train. They were frozen before test, so the test score is fair, but they are not a blind baseline. Say this explicitly when explaining the tie.
+- **Some triggers are very broad.** "ceo"/"cfo" fire on any executive comment (6 of 7 false EXECUTIVE_CHANGE tags on test are "CEO says…"). "buy" fires on "Buy" ratings and fund holdings reports (all 12 false MERGER_ACQUISITION tags contain "buy" or "stake").
 - Takeaway: with 500 training headlines, learning beats rules on the common labels but not on the rare ones. The two approaches are complementary.
+
+### Model selection used macro-F1, and dev scores are optimistic
+
+- On dev, embeddings won on macro-F1 (0.591 vs 0.474) but lost on micro-F1 (0.704 vs 0.753). Most of the macro gap is 8 headlines in 3 rare labels (OPERATIONS, SHAREHOLDER_RETURN, PRODUCT_LAUNCH). The paper needs one sentence on why macro-F1 decided: it was agreed in advance as the main score because the research question covers all 8 event types, including rare ones. On test, embeddings won on both.
+- `tune.py` tried 30 TF-IDF settings (and 5 embedding settings) on the same 200 dev headlines, so dev scores are a bit optimistic. Leading with the test numbers covers this.
+
+### Small known issues
+
+- A masking bug turns "$115 Target On Target" into "$115 COMPANY On COMPANY" (1 dev headline, no test headlines). Noted rather than fixed, so the reported results stay reproducible.
+- Leakage was checked: no headline appears in more than one of external, train, dev and test.
 
 ### The data is very small
 
@@ -79,6 +90,7 @@ We show the model works on unseen companies, but not how much worse that is than
 | Write the limitations section openly: data size, rare labels (kept in macro-F1 over all 8), the external-data design | Low | To do |
 | Report the keyword-rule baseline on test and state the macro-F1 tie openly | Low | Done (`run_test.py --baselines-only`, section 2 above) |
 | Report inter-annotator agreement and the human upper bound | Medium | Done (κ 0.785; human macro-F1 0.922) |
+| Add a README with the run order, pin package and model versions | Low | Done (`README.md`, `requirements.txt`, `embed_classifier.py`) |
 
 **Future work** (mention in the paper, not done for this project):
 
