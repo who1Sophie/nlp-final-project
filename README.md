@@ -16,9 +16,9 @@ For a longer explanation of the project, see `NLP_Project_Plain_English_Guide.md
 | `data/external_train.csv` | 1,400 SentiFM and EDT examples mapped to our labels (training only) |
 | `data/label_mapping.csv` | Which SentiFM / EDT type maps to which of our labels |
 
-Source: Benzinga headlines published on Kaggle as [dataset name] ([URL]). [How the 800 headlines were sampled: TODO, Uurdmandakh.]
+Source: Benzinga headlines from the Kaggle dataset *Massive Stock News Analysis DB for NLP Backtests* (https://www.kaggle.com/datasets/miguelaenlle/massive-stock-news-analysis-db-for-nlpbacktests). How the 800 headlines were sampled, and the scripts that do it, are described in `annotation/README.md`.
 
-External data: SentiFM (Jacobs et al., 2018) and EDT (Zhou et al., 2021). Their original files are not included here; `make_external.py` rebuilds `external_train.csv` from them.
+External data: SentiFM (Jacobs et al., 2018; https://github.com/GillesJ/sentivent-economic-event-detection) and EDT (Zhou et al., 2021; https://github.com/Zhihan1996/TradeTheEvent). Their original files are not included here; `make_external.py` rebuilds `external_train.csv` from them.
 
 ## Environment
 
