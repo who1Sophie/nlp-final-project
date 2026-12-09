@@ -77,7 +77,7 @@ All settings were fixed on dev and are frozen in `run_experiment.py` and `run_te
 | Paper | Source |
 | --- | --- |
 | Table 1, label counts | Counts of the label columns in `data/train.csv`, `data/dev.csv`, `data/test.csv` |
-| Table 1, agreement (κ) | Computed by Uurdmandakh from the two double-annotated files (script not in this repo) |
+| Table 1, agreement (κ) | python agreement.py ../labels/double_150_labeled_Uurdmandakh.csv ../labels/double_150_syed.csv --key ../labels/double_150_key.csv, run from annotation/scripts/ (see annotation/README.md for the pilot, unsure-flag and upper-bound commands) |
 | Table 2, dev results | `python score.py data/dev.csv results/pred_*_dev.csv`; rule rows from `run_experiment.py --baselines` |
 | Table 3, test results | `results/test/summary_test.csv` and `results/test/summary_baselines_test.csv` |
 | Table 4, per-label test F1 | `python score.py data/test.csv results/test/pred_keyword_rules_test.csv results/test/pred_most_frequent_test.csv results/test/pred_ours_test.csv results/test/pred_ours_embed_test.csv` |
