@@ -80,7 +80,7 @@ All settings were fixed on dev and are frozen in `run_experiment.py` and `run_te
 | Table 1, agreement (κ) | Computed by Uurdmandakh from the two double-annotated files (script not in this repo) |
 | Table 2, dev results | `python score.py data/dev.csv results/pred_*_dev.csv`; rule rows from `run_experiment.py --baselines` |
 | Table 3, test results | `results/test/summary_test.csv` and `results/test/summary_baselines_test.csv` |
-| Table 4, per-label test F1 | `python score.py data/test.csv results/test/pred_ours_test.csv results/test/pred_ours_embed_test.csv` |
+| Table 4, per-label test F1 | `python score.py data/test.csv results/test/pred_keyword_rules_test.csv results/test/pred_most_frequent_test.csv results/test/pred_ours_test.csv results/test/pred_ours_embed_test.csv` |
 | Table 5, dev error groups | `python error_analysis.py --gold data/dev.csv --pred results/pred_ours_embed_dev.csv --other results/pred_ours_dev.csv --out results/errors`; the cause for each error was assigned by hand and is in `results/errors/dev_errors_main_system.csv` |
 | Paired comparisons in Section 6 | `python score.py data/test.csv results/test/pred_ours_test.csv --compare results/test/pred_ours_embed_test.csv` (and the same on dev) |
 | Six-type macro-F1 and paired comparison in Section 7.2 | python score_six_labels.py |
